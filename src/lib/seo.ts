@@ -1,59 +1,270 @@
-import { articles, sections, type Article } from './editorial';
+import { articles, market, sections, type Article } from "./editorial";
+import { absoluteAssetUrl, absolutePageUrl } from "./site";
 
 type StructuredData = Record<string, unknown>;
-type SeoOptions = { title: string; description: string; path: string; type?: 'website' | 'article'; unavailable?: boolean; schemas?: StructuredData[] };
+type SeoOptions = {
+  title: string;
+  description: string;
+  path: string;
+  type?: "website" | "article";
+  image?: string;
+  imageAlt?: string;
+  unavailable?: boolean;
+  schemas?: StructuredData[];
+};
+
+const organizationId = absolutePageUrl("/#organization");
+const websiteId = absolutePageUrl("/#website");
+
 export function jsonLd(data: StructuredData) {
- return { type: 'application/ld+json', children: JSON.stringify(data).replace(/</g, '\\u003c') };
+  return {
+    type: "application/ld+json",
+    children: JSON.stringify(data).replace(/</g, "\\u003c"),
+  };
 }
-export function pageSeo({ title, description, path, type = 'website', unavailable = false, schemas = [] }: SeoOptions) {
- const fullTitle = `${title} | OLTRE`;
- return {
-  meta: [
-   { title: fullTitle }, { name: 'description', content: description },
-   { property: 'og:title', content: fullTitle }, { property: 'og:description', content: description },
-   { property: 'og:type', content: type }, { property: 'og:url', content: path },
-   { property: 'og:locale', content: 'it_IT' }, { property: 'og:site_name', content: 'OLTRE' },
-   { name: 'twitter:card', content: 'summary_large_image' }, { name: 'twitter:title', content: fullTitle },
-   { name: 'twitter:description', content: description },
-   { name: 'robots', content: unavailable ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' },
-  ],
-  links: unavailable ? [] : [{ rel: 'canonical', href: path }],
-  scripts: unavailable ? [] : schemas.map(jsonLd),
- };
+
+export function organizationSchema(): StructuredData {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": organizationId,
+    name: "OLTRE",
+    url: absolutePageUrl("/"),
+    description:
+      "Progetto editoriale indipendente italiano dedicato alla trasparenza dell’industria alimentare e all’acquisto consapevole.",
+  };
 }
+
+export function pageSeo({
+  title,
+  description,
+  path,
+  type = "website",
+  image,
+  imageAlt,
+  unavailable = false,
+  schemas = [],
+}: SeoOptions) {
+  const fullTitle = `${title} | OLTRE`;
+  const canonicalUrl = absolutePageUrl(path);
+  const socialImage = image ? absoluteAssetUrl(image) : undefined;
+
+  return {
+    meta: [
+      { title: fullTitle },
+      { name: "description", content: description },
+      { property: "og:title", content: fullTitle },
+      { property: "og:description", content: description },
+      { property: "og:type", content: type },
+      ...(!unavailable ? [{ property: "og:url", content: canonicalUrl }] : []),
+      { property: "og:locale", content: "it_IT" },
+      { property: "og:site_name", content: "OLTRE" },
+      ...(socialImage
+        ? [
+            { property: "og:image", content: socialImage },
+            { property: "og:image:secure_url", content: socialImage },
+            { property: "og:image:type", content: "image/jpeg" },
+            { property: "og:image:alt", content: imageAlt ?? title },
+            { name: "twitter:image", content: socialImage },
+            { name: "twitter:image:alt", content: imageAlt ?? title },
+          ]
+        : []),
+      { name: "twitter:card", content: socialImage ? "summary_large_image" : "summary" },
+      { name: "twitter:title", content: fullTitle },
+      { name: "twitter:description", content: description },
+      {
+        name: "robots",
+        content: unavailable
+          ? "noindex, follow"
+          : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      },
+    ],
+    links: unavailable ? [] : [{ rel: "canonical", href: canonicalUrl }],
+    scripts: unavailable ? [] : schemas.map(jsonLd),
+  };
+}
+
 export function breadcrumbs(items: { name: string; path: string }[]): StructuredData {
- return { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map((item, i) => ({ '@type': 'ListItem', position: i + 1, name: item.name, item: item.path })) };
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      item: absolutePageUrl(item.path),
+    })),
+  };
 }
-export function collectionSchema(name: string, description: string, path: string, list: Article[]): StructuredData {
- return { '@context': 'https://schema.org', '@type': 'CollectionPage', name, description, url: path, inLanguage: 'it-IT', isPartOf: { '@id': '/#website' }, mainEntity: { '@type': 'ItemList', numberOfItems: list.length, itemListElement: list.map((a, i) => ({ '@type': 'ListItem', position: i + 1, name: a.title, url: `/articolo/${a.slug}` })) } };
+
+export function collectionSchema(
+  name: string,
+  description: string,
+  path: string,
+  list: Article[],
+): StructuredData {
+  const url = absolutePageUrl(path);
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": url,
+    name,
+    description,
+    url,
+    inLanguage: "it-IT",
+    isPartOf: { "@id": websiteId },
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: list.length,
+      itemListElement: list.map((article, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: article.title,
+        url: absolutePageUrl(`/articolo/${encodeURIComponent(article.slug)}`),
+      })),
+    },
+  };
 }
+
 export function homeSeo() {
- const title = 'Inchieste alimentari e acquisto consapevole';
- const description = 'Guardare oltre l’etichetta: inchieste sull’industria alimentare, trasparenza delle filiere e guide per scegliere cosa portare in tavola.';
- return pageSeo({ title, description, path: '/', schemas: [
-  { '@context': 'https://schema.org', '@type': 'WebSite', '@id': '/#website', url: '/', name: 'OLTRE', alternateName: 'OLTRE — Guardare oltre l’etichetta', description, inLanguage: 'it-IT', publisher: { '@id': '/#organization' } },
-  collectionSchema(title, description, '/', articles),
- ] });
+  const title = "Inchieste alimentari e acquisto consapevole";
+  const description =
+    "Guardare oltre l’etichetta: inchieste sull’industria alimentare, trasparenza delle filiere e guide per scegliere cosa portare in tavola.";
+  const lead = articles[0];
+
+  return pageSeo({
+    title,
+    description,
+    path: "/",
+    ...(lead ? { image: lead.image, imageAlt: lead.alt } : {}),
+    schemas: [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "@id": websiteId,
+        url: absolutePageUrl("/"),
+        name: "OLTRE",
+        alternateName: "OLTRE — Guardare oltre l’etichetta",
+        description,
+        inLanguage: "it-IT",
+        publisher: { "@id": organizationId },
+      },
+      collectionSchema(title, description, "/", articles),
+    ],
+  });
 }
+
 export function sectionSeo(slug: string) {
- const section = sections.find(s => s.slug === slug); const path = `/sezione/${encodeURIComponent(slug)}`;
- if (!section) return pageSeo({ title: 'Sezione non disponibile', description: 'La sezione richiesta non è disponibile. Esplora gli approfondimenti di OLTRE.', path, unavailable: true });
- return pageSeo({ title: section.label, description: section.description, path, schemas: [collectionSchema(section.label, section.description, path, articles.filter(a => a.section === slug)), breadcrumbs([{ name: 'OLTRE', path: '/' }, { name: section.label, path }])] });
+  const section = sections.find((item) => item.slug === slug);
+  const path = `/sezione/${encodeURIComponent(slug)}`;
+  if (!section) {
+    return pageSeo({
+      title: "Sezione non disponibile",
+      description: "La sezione richiesta non è disponibile. Esplora gli approfondimenti di OLTRE.",
+      path,
+      unavailable: true,
+    });
+  }
+
+  const sectionArticles = articles.filter((article) => article.section === slug);
+  const lead = sectionArticles[0];
+
+  return pageSeo({
+    title: section.label,
+    description: section.description,
+    path,
+    ...(lead ? { image: lead.image, imageAlt: lead.alt } : {}),
+    schemas: [
+      collectionSchema(section.label, section.description, path, sectionArticles),
+      breadcrumbs([
+        { name: "OLTRE", path: "/" },
+        { name: section.label, path },
+      ]),
+    ],
+  });
 }
+
 export function articleSeo(slug: string) {
- const article = articles.find(a => a.slug === slug); const path = `/articolo/${encodeURIComponent(slug)}`;
- if (!article) return pageSeo({ title: 'Articolo non disponibile', description: 'L’articolo richiesto non è disponibile. Esplora gli approfondimenti di OLTRE.', path, unavailable: true });
- const section = sections.find(s => s.slug === article.section);
- // Demo dates and relative image URLs must not be advertised as real publication dates or social images.
- return pageSeo({ title: article.title, description: article.excerpt, path, type: 'article', schemas: [
-  { '@context': 'https://schema.org', '@type': 'Article', '@id': `${path}#article`, url: path, mainEntityOfPage: { '@type': 'WebPage', '@id': path }, headline: article.title, description: article.excerpt, inLanguage: 'it-IT', articleSection: section?.label ?? article.section, genre: 'Contenuto editoriale dimostrativo', author: { '@type': 'Organization', name: article.author }, publisher: { '@id': '/#organization' }, isAccessibleForFree: true, abstract: 'Esempio dimostrativo del formato editoriale OLTRE; non un’inchiesta pubblicata.', articleBody: article.bodyMarkdown.replace(/^#{1,6}\s+/gm, '') },
-  breadcrumbs([{ name: 'OLTRE', path: '/' }, { name: section?.label ?? article.section, path: `/sezione/${article.section}` }, { name: article.title, path }]),
- ] });
+  const article = articles.find((item) => item.slug === slug);
+  const path = `/articolo/${encodeURIComponent(slug)}`;
+  if (!article) {
+    return pageSeo({
+      title: "Articolo non disponibile",
+      description: "L’articolo richiesto non è disponibile. Esplora gli approfondimenti di OLTRE.",
+      path,
+      unavailable: true,
+    });
+  }
+
+  const section = sections.find((item) => item.slug === article.section);
+  const articleUrl = absolutePageUrl(path);
+
+  return pageSeo({
+    title: article.title,
+    description: article.excerpt,
+    path,
+    type: "article",
+    image: article.image,
+    imageAlt: article.alt,
+    schemas: [
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "@id": `${articleUrl}#article`,
+        url: articleUrl,
+        mainEntityOfPage: { "@type": "WebPage", "@id": articleUrl },
+        headline: article.title,
+        description: article.excerpt,
+        image: {
+          "@type": "ImageObject",
+          url: absoluteAssetUrl(article.image),
+          caption: article.imageCaption,
+        },
+        inLanguage: "it-IT",
+        articleSection: section?.label ?? article.section,
+        genre: "Contenuto editoriale dimostrativo",
+        author: { "@type": "Organization", name: article.author },
+        publisher: { "@id": organizationId },
+        isAccessibleForFree: true,
+        abstract: "Esempio dimostrativo del formato editoriale OLTRE; non un’inchiesta pubblicata.",
+        articleBody: article.bodyMarkdown.replace(/^#{1,6}\s+/gm, ""),
+      },
+      breadcrumbs([
+        { name: "OLTRE", path: "/" },
+        { name: section?.label ?? article.section, path: `/sezione/${article.section}` },
+        { name: article.title, path },
+      ]),
+    ],
+  });
 }
+
 export function aboutSeo() {
- const title = 'La testata e il nostro metodo'; const description = 'Scopri OLTRE: il progetto editoriale indipendente, il manifesto e il metodo per raccontare industria alimentare e acquisto consapevole.';
- return pageSeo({ title, description, path: '/la-testata', schemas: [
-  { '@context': 'https://schema.org', '@type': 'AboutPage', name: title, description, url: '/la-testata', inLanguage: 'it-IT', mainEntity: { '@id': '/#organization' } },
-  breadcrumbs([{ name: 'OLTRE', path: '/' }, { name: 'La testata', path: '/la-testata' }]),
- ] });
+  const title = "La testata e il nostro metodo";
+  const description =
+    "Scopri OLTRE: il progetto editoriale indipendente, il manifesto e il metodo per raccontare industria alimentare e acquisto consapevole.";
+
+  return pageSeo({
+    title,
+    description,
+    path: "/la-testata",
+    image: market.url,
+    imageAlt: "Banchi di frutta e verdura al mercato",
+    schemas: [
+      {
+        "@context": "https://schema.org",
+        "@type": "AboutPage",
+        "@id": absolutePageUrl("/la-testata"),
+        name: title,
+        description,
+        url: absolutePageUrl("/la-testata"),
+        inLanguage: "it-IT",
+        mainEntity: { "@id": organizationId },
+      },
+      breadcrumbs([
+        { name: "OLTRE", path: "/" },
+        { name: "La testata", path: "/la-testata" },
+      ]),
+    ],
+  });
 }

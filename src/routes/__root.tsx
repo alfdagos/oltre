@@ -11,7 +11,7 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
-import { jsonLd } from "@/lib/seo";
+import { jsonLd, organizationSchema } from "@/lib/seo";
 import { Shell } from "@/components/editorial/Shell";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
@@ -82,10 +82,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { name: "author", content: "OLTRE" },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
     ],
-    scripts: [jsonLd({ "@context": "https://schema.org", "@type": "Organization", "@id": "/#organization", name: "OLTRE", url: "/", description: "Progetto editoriale indipendente italiano dedicato alla trasparenza dell’industria alimentare e all’acquisto consapevole." })],
+    scripts: [jsonLd(organizationSchema())],
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },

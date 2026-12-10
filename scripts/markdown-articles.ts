@@ -4,7 +4,8 @@ import matter from "gray-matter";
 import type { Plugin, ViteDevServer } from "vite";
 import { z } from "zod";
 import type { Article } from "../src/lib/article-types";
-import { sectionSlugs } from "../src/lib/sections";
+import { sectionSlugs, sections } from "../src/lib/sections";
+import { absolutePageUrl, createSitemapXml } from "../src/lib/site";
 
 const virtualModuleId = "virtual:oltre-markdown-articles";
 const resolvedVirtualModuleId = `\0${virtualModuleId}`;
@@ -126,6 +127,22 @@ export function createMarkdownArticlesPlugin(
       });
 
       return `export default ${JSON.stringify(articles)};`;
+    },
+    generateBundle() {
+      const routes = [
+        "/",
+        "/la-testata",
+        ...sections.map((section) => `/sezione/${encodeURIComponent(section.slug)}`),
+        ...getMarkdownArticleSlugs(articlesDirectory).map(
+          (slug) => `/articolo/${encodeURIComponent(slug)}`,
+        ),
+      ];
+
+      this.emitFile({
+        type: "asset",
+        fileName: "sitemap.xml",
+        source: createSitemapXml(routes),
+      });
     },
     configureServer(server) {
       server.watcher.add(articlesDirectory);

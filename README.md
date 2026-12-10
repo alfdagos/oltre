@@ -49,3 +49,14 @@ Testo dell’articolo in Markdown.
 
 In sviluppo, le modifiche agli articoli ricaricano il sito; in build, front matter e immagine vengono
 validati.
+
+## SEO e GitHub Pages
+
+Canonical, URL social e sitemap usano l'indirizzo pubblico configurato in `src/lib/site.ts`.
+Aggiorna `SITE_URL` se cambia dominio o percorso del sito. La build genera `sitemap.xml` con la
+homepage, la testata, le sezioni e gli articoli Markdown; `robots.txt` dichiara la sitemap. Le pagine
+articolo non pubblicano date strutturate finché le date editoriali restano dimostrative.
+
+Su GitHub Pages di progetto questi file sono serviti sotto `/oltre/`. I crawler standard cercano
+`robots.txt` alla radice del dominio (`/robots.txt`), quindi invia
+`https://alfdagos.github.io/oltre/sitemap.xml` direttamente in Google Search Console.
