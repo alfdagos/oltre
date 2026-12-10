@@ -5,12 +5,13 @@ import type { Plugin, ViteDevServer } from "vite";
 import { z } from "zod";
 import type { Article } from "../src/lib/article-types";
 import { sectionSlugs, sections } from "../src/lib/sections";
-import { absolutePageUrl, createSitemapXml } from "../src/lib/site";
+import { createSitemapXml } from "../src/lib/site";
 
 const virtualModuleId = "virtual:oltre-markdown-articles";
 const resolvedVirtualModuleId = `\0${virtualModuleId}`;
 const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const datePattern = /^\d{4}-\d{2}-\d{2}$/;
+const timestampPattern = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{3})?Z$/;
 
 function isIsoDate(value: string) {
   if (!datePattern.test(value)) return false;
@@ -18,20 +19,76 @@ function isIsoDate(value: string) {
   return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value;
 }
 
+function isIsoUtcTimestamp(value: string) {
+  if (!timestampPattern.test(value)) return false;
+  const date = new Date(value);
+  const normalizedValue = value.includes(".") ? value : value.replace(/Z$/, ".000Z");
+  return Number.isFinite(date.getTime()) && date.toISOString() === normalizedValue;
+}
+
+function isHttpsUrl(value: string) {
+  try {
+    return new URL(value).protocol === "https:";
+  } catch {
+    return false;
+  }
+}
+
+const sourceSchema = z
+  .object({
+    title: z.string().trim().min(1),
+    url: z
+      .string()
+      .url()
+      .refine((value) => isHttpsUrl(value), "Source URLs must use HTTPS."),
+    publisher: z.string().trim().min(1),
+    date: z.string().refine(isIsoDate, "Use a valid YYYY-MM-DD source date."),
+  })
+  .strict();
+
 const articleMetadataSchema = z
   .object({
     title: z.string().trim().min(1),
     excerpt: z.string().trim().min(1),
-    publishedAt: z.string().refine(isIsoDate, "Use a valid YYYY-MM-DD date."),
+    contentType: z.enum(["demo", "editorial"]),
+    publishedAt: z.string(),
     section: z.enum(sectionSlugs),
-    order: z.number().int().nonnegative(),
     image: z.string().regex(/^images\/[A-Za-z0-9._/-]+$/),
     alt: z.string().trim().min(1),
     imageCaption: z.string().trim().min(1),
     minutes: z.number().int().positive(),
     author: z.string().trim().min(1),
+    sources: z.array(sourceSchema).default([]),
+    tags: z.array(z.string().trim().min(1)).default([]),
   })
-  .strict();
+  .strict()
+  .superRefine((article, context) => {
+    if (article.contentType === "demo" && !isIsoDate(article.publishedAt)) {
+      context.addIssue({
+        code: "custom",
+        path: ["publishedAt"],
+        message: "Demo articles must use a valid YYYY-MM-DD date.",
+      });
+    }
+
+    if (article.contentType === "editorial") {
+      if (!isIsoUtcTimestamp(article.publishedAt)) {
+        context.addIssue({
+          code: "custom",
+          path: ["publishedAt"],
+          message: "Editorial articles must use a valid UTC ISO timestamp.",
+        });
+      }
+
+      if (article.sources.length === 0) {
+        context.addIssue({
+          code: "custom",
+          path: ["sources"],
+          message: "Editorial articles require at least one source.",
+        });
+      }
+    }
+  });
 
 function getArticleFileMap(directory: string) {
   const files = new Map<string, string>();
@@ -43,7 +100,9 @@ function getArticleFileMap(directory: string) {
 
     const slug = entry.name.slice(0, -3);
     if (!slugPattern.test(slug)) {
-      throw new Error(`Invalid Markdown article filename "${entry.name}": expected a lowercase slug.`);
+      throw new Error(
+        `Invalid Markdown article filename "${entry.name}": expected a lowercase slug.`,
+      );
     }
 
     const key = slug.toLowerCase();
@@ -89,9 +148,7 @@ export function parseMarkdownArticle(
     isAbsolute(imageRelativePath) ||
     !existsSync(imagePath)
   ) {
-    throw new Error(
-      `Image "${metadata.data.image}" for "${slug}.md" must exist under public/.`,
-    );
+    throw new Error(`Image "${metadata.data.image}" for "${slug}.md" must exist under public/.`);
   }
 
   return { ...metadata.data, slug, bodyMarkdown };

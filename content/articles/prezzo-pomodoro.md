@@ -1,9 +1,9 @@
 ---
 title: "Il vero prezzo di una passata di pomodoro"
 excerpt: "Dal campo allo scaffale: come si distribuisce il valore lungo la filiera."
+contentType: demo
 publishedAt: "2026-12-06"
 section: industria
-order: 2
 image: images/tomatoes.jpg
 alt: "Pomodori freschi in un mercato"
 imageCaption: "Immagine illustrativa"

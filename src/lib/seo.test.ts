@@ -3,6 +3,7 @@ import { articles, sections } from "./editorial";
 import {
   aboutSeo,
   articleSeo,
+  articleSchema,
   breadcrumbs,
   collectionSchema,
   homeSeo,
@@ -50,6 +51,7 @@ describe("Editorial SEO", () => {
     expect(article.url).toBe(absolutePageUrl("/articolo/olio-extravergine"));
     expect(article.image.url).toBe(absoluteAssetUrl(articles[0]!.image));
     expect(article.publisher["@id"]).toBe(absolutePageUrl("/#organization"));
+    expect(article.genre).toBe("Contenuto editoriale dimostrativo");
     expect(article).not.toHaveProperty("datePublished");
     expect(article).not.toHaveProperty("dateModified");
 
@@ -58,6 +60,30 @@ describe("Editorial SEO", () => {
       absolutePageUrl("/"),
       absolutePageUrl("/sezione/inchieste"),
       absolutePageUrl("/articolo/olio-extravergine"),
+    ]);
+  });
+
+  it("adds a real publication date only to editorial articles and cites listed sources", () => {
+    const editorial = articleSchema(
+      {
+        ...articles[0]!,
+        contentType: "editorial",
+        publishedAt: "2026-12-10T12:30:00Z",
+      },
+      absolutePageUrl("/articolo/olio-extravergine"),
+      "Inchieste",
+    );
+    expect(editorial.datePublished).toBe("2026-12-10T12:30:00Z");
+    expect(editorial).not.toHaveProperty("dateModified");
+    expect(editorial.genre).toBe("Articolo editoriale");
+
+    const cited = JSON.parse(articleSeo("senza-zuccheri").scripts[0]?.children ?? "{}");
+    expect(cited.citation).toEqual([
+      expect.objectContaining({
+        "@type": "CreativeWork",
+        url: "https://eur-lex.europa.eu/eli/reg/2006/1924/oj/ita",
+        datePublished: "2006-12-30",
+      }),
     ]);
   });
 
@@ -93,9 +119,7 @@ describe("Editorial SEO", () => {
     const xml = createSitemapXml(["/", "/", "/articolo/olio-extravergine"]);
     expect(xml.match(/<loc>/g)).toHaveLength(2);
     expect(xml).toContain(`<loc>${SITE_URL}</loc>`);
-    expect(xml).toContain(
-      `<loc>${absolutePageUrl("/articolo/olio-extravergine")}</loc>`,
-    );
+    expect(xml).toContain(`<loc>${absolutePageUrl("/articolo/olio-extravergine")}</loc>`);
     expect(xml).not.toContain("lovable");
   });
 

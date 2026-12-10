@@ -3,12 +3,12 @@ import { describe, expect, it } from "vitest";
 import { parseMarkdownArticle } from "../../scripts/markdown-articles";
 
 const publicDirectory = resolve(process.cwd(), "public");
-const source = `---
+const demoSource = `---
 title: "Titolo di prova"
 excerpt: "Descrizione di prova"
+contentType: demo
 publishedAt: "2026-12-10"
 section: inchieste
-order: 0
 image: images/olive.jpg
 alt: "Olive su un piano"
 imageCaption: "Immagine illustrativa"
@@ -20,29 +20,98 @@ Testo dell’articolo.
 
 ## Un sottotitolo
 `;
+const editorialSource = demoSource
+  .replace("contentType: demo", "contentType: editorial")
+  .replace('publishedAt: "2026-12-10"', 'publishedAt: "2026-12-10T12:30:00Z"')
+  .replace(
+    "section: inchieste",
+    `sources:
+  - title: "Regolamento (CE) n. 1924/2006"
+    url: "https://eur-lex.europa.eu/eli/reg/2006/1924/oj/ita"
+    publisher: "Parlamento europeo e Consiglio dell’Unione europea"
+    date: "2006-12-30"
+tags:
+  - claim-nutrizionali
+section: inchieste`,
+  );
 
 describe("Markdown article loading", () => {
-  it("parses metadata and preserves the Markdown body", () => {
-    const article = parseMarkdownArticle(source, "articolo-di-prova", publicDirectory);
+  it("parses demo articles without sources and preserves their Markdown body", () => {
+    const article = parseMarkdownArticle(demoSource, "articolo-di-prova", publicDirectory);
 
     expect(article).toMatchObject({
       slug: "articolo-di-prova",
+      contentType: "demo",
       title: "Titolo di prova",
       section: "inchieste",
       image: "images/olive.jpg",
+      sources: [],
+      tags: [],
       bodyMarkdown: "Testo dell’articolo.\n\n## Un sottotitolo",
     });
   });
 
+  it("parses source-backed editorial metadata and UTC publication timestamps", () => {
+    const article = parseMarkdownArticle(editorialSource, "articolo-verificato", publicDirectory);
+
+    expect(article).toMatchObject({
+      contentType: "editorial",
+      publishedAt: "2026-12-10T12:30:00Z",
+      sources: [
+        {
+          title: "Regolamento (CE) n. 1924/2006",
+          url: "https://eur-lex.europa.eu/eli/reg/2006/1924/oj/ita",
+          date: "2006-12-30",
+        },
+      ],
+      tags: ["claim-nutrizionali"],
+    });
+  });
+
+  it("requires at least one source for editorial articles", () => {
+    expect(() =>
+      parseMarkdownArticle(
+        editorialSource.replace(/sources:[\s\S]*?tags:/, "tags:"),
+        "senza-fonti",
+        publicDirectory,
+      ),
+    ).toThrow(/at least one source/i);
+  });
+
+  it("requires HTTPS source URLs and valid source dates", () => {
+    expect(() =>
+      parseMarkdownArticle(
+        editorialSource.replace("https://", "http://"),
+        "http-fonte",
+        publicDirectory,
+      ),
+    ).toThrow(/Invalid front matter/);
+    expect(() =>
+      parseMarkdownArticle(
+        editorialSource.replace('date: "2006-12-30"', 'date: "2006-02-30"'),
+        "data-fonte",
+        publicDirectory,
+      ),
+    ).toThrow(/Invalid front matter/);
+  });
+
   it("rejects front matter that references an unknown section", () => {
     expect(() =>
-      parseMarkdownArticle(source.replace("section: inchieste", "section: inesistente"), "prova", publicDirectory),
+      parseMarkdownArticle(
+        demoSource.replace("section: inchieste", "section: inesistente"),
+        "prova",
+        publicDirectory,
+      ),
     ).toThrow(/Invalid front matter/);
   });
 
   it("rejects images outside public/", () => {
     expect(() =>
-      parseMarkdownArticle(source.replace("images/olive.jpg", "../src/styles.css"), "prova", publicDirectory),
+      parseMarkdownArticle(
+        demoSource.replace("images/olive.jpg", "../src/styles.css"),
+        "prova",
+        publicDirectory,
+      ),
     ).toThrow(/Invalid front matter/);
   });
 });

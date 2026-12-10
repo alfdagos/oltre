@@ -1,9 +1,9 @@
 ---
 title: "Extravergine. Ma quanto ne sappiamo davvero?"
 excerpt: "Origine, qualità e prezzi: un viaggio nella filiera dell’olio per capire cosa si nasconde dietro una parola che diamo per scontata."
+contentType: demo
 publishedAt: "2026-12-10"
 section: inchieste
-order: 0
 image: images/olive.jpg
 alt: "Olio di oliva, olive e ramo di ulivo su un piano chiaro"
 imageCaption: "Immagine illustrativa"

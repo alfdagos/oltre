@@ -1,9 +1,9 @@
 ---
 title: "Prodotto in Italia. E gli ingredienti?"
 excerpt: "Tra origine, provenienza e luogo di lavorazione: le parole non sono intercambiabili."
+contentType: demo
 publishedAt: "2026-12-02"
 section: etichette
-order: 5
 image: images/tomatoes.jpg
 alt: "Ortaggi e pomodori in esposizione"
 imageCaption: "Immagine illustrativa"

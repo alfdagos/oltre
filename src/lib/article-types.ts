@@ -1,8 +1,15 @@
 import type { SectionSlug } from "./sections";
 
+export type ArticleSource = {
+  title: string;
+  url: string;
+  publisher: string;
+  date: string;
+};
+
 export type Article = {
   slug: string;
-  order: number;
+  contentType: "demo" | "editorial";
   publishedAt: string;
   section: SectionSlug;
   title: string;
@@ -12,5 +19,7 @@ export type Article = {
   imageCaption: string;
   minutes: number;
   author: string;
+  sources: ArticleSource[];
+  tags: string[];
   bodyMarkdown: string;
 };

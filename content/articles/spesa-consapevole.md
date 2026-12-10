@@ -1,9 +1,9 @@
 ---
 title: "Fare la spesa è anche una scelta di campo"
 excerpt: "Cinque domande da portare con sé, prima ancora della lista della spesa."
+contentType: demo
 publishedAt: "2026-12-04"
 section: acquisti
-order: 3
 image: images/market.jpg
 alt: "Banchi di ortaggi freschi al mercato"
 imageCaption: "Immagine illustrativa"

@@ -1,9 +1,9 @@
 ---
 title: "Un prodotto è stato richiamato. E adesso?"
 excerpt: "Lotto, scadenza e avvisi ufficiali: le informazioni da verificare prima di preoccuparsi."
+contentType: demo
 publishedAt: "2026-12-09"
 section: allerte
-order: 4
 image: images/milk.jpg
 alt: "Prodotti confezionati da controllare in etichetta"
 imageCaption: "Immagine illustrativa"

@@ -208,28 +208,7 @@ export function articleSeo(slug: string) {
     image: article.image,
     imageAlt: article.alt,
     schemas: [
-      {
-        "@context": "https://schema.org",
-        "@type": "Article",
-        "@id": `${articleUrl}#article`,
-        url: articleUrl,
-        mainEntityOfPage: { "@type": "WebPage", "@id": articleUrl },
-        headline: article.title,
-        description: article.excerpt,
-        image: {
-          "@type": "ImageObject",
-          url: absoluteAssetUrl(article.image),
-          caption: article.imageCaption,
-        },
-        inLanguage: "it-IT",
-        articleSection: section?.label ?? article.section,
-        genre: "Contenuto editoriale dimostrativo",
-        author: { "@type": "Organization", name: article.author },
-        publisher: { "@id": organizationId },
-        isAccessibleForFree: true,
-        abstract: "Esempio dimostrativo del formato editoriale OLTRE; non un’inchiesta pubblicata.",
-        articleBody: article.bodyMarkdown.replace(/^#{1,6}\s+/gm, ""),
-      },
+      articleSchema(article, articleUrl, section?.label ?? article.section),
       breadcrumbs([
         { name: "OLTRE", path: "/" },
         { name: section?.label ?? article.section, path: `/sezione/${article.section}` },
@@ -237,6 +216,52 @@ export function articleSeo(slug: string) {
       ]),
     ],
   });
+}
+
+export function articleSchema(
+  article: Article,
+  articleUrl: string,
+  sectionName: string,
+): StructuredData {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": `${articleUrl}#article`,
+    url: articleUrl,
+    mainEntityOfPage: { "@type": "WebPage", "@id": articleUrl },
+    headline: article.title,
+    description: article.excerpt,
+    image: {
+      "@type": "ImageObject",
+      url: absoluteAssetUrl(article.image),
+      caption: article.imageCaption,
+    },
+    inLanguage: "it-IT",
+    articleSection: sectionName,
+    genre:
+      article.contentType === "demo" ? "Contenuto editoriale dimostrativo" : "Articolo editoriale",
+    author: { "@type": "Organization", name: article.author },
+    publisher: { "@id": organizationId },
+    isAccessibleForFree: true,
+    ...(article.contentType === "editorial"
+      ? { datePublished: article.publishedAt }
+      : {
+          abstract:
+            "Esempio dimostrativo del formato editoriale OLTRE; non un’inchiesta pubblicata.",
+        }),
+    ...(article.sources.length > 0
+      ? {
+          citation: article.sources.map((source) => ({
+            "@type": "CreativeWork",
+            name: source.title,
+            url: source.url,
+            publisher: { "@type": "Organization", name: source.publisher },
+            datePublished: source.date,
+          })),
+        }
+      : {}),
+    articleBody: article.bodyMarkdown.replace(/^#{1,6}\s+/gm, ""),
+  };
 }
 
 export function aboutSeo() {
