@@ -9,10 +9,16 @@
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
+// Set only by the GitHub Pages workflow: static output under a sub-path instead of the Cloudflare worker.
+const basePath = process.env.VITE_BASE_PATH;
+
 export default defineConfig({
+  vite: { base: basePath },
+  nitro: basePath ? false : undefined,
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
     server: { entry: "server" },
+    ...(basePath ? { prerender: { enabled: true, crawlLinks: true } } : {}),
   },
 });
