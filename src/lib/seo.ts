@@ -46,7 +46,7 @@ export function articleSeo(slug: string) {
  const section = sections.find(s => s.slug === article.section);
  // Demo dates and relative image URLs must not be advertised as real publication dates or social images.
  return pageSeo({ title: article.title, description: article.excerpt, path, type: 'article', schemas: [
-  { '@context': 'https://schema.org', '@type': 'Article', '@id': `${path}#article`, url: path, mainEntityOfPage: { '@type': 'WebPage', '@id': path }, headline: article.title, description: article.excerpt, inLanguage: 'it-IT', articleSection: section?.label ?? article.section, genre: 'Contenuto editoriale dimostrativo', author: { '@type': 'Organization', name: article.author }, publisher: { '@id': '/#organization' }, isAccessibleForFree: true, abstract: 'Esempio dimostrativo del formato editoriale OLTRE; non un’inchiesta pubblicata.', articleBody: article.paragraphs.join('\n\n') },
+  { '@context': 'https://schema.org', '@type': 'Article', '@id': `${path}#article`, url: path, mainEntityOfPage: { '@type': 'WebPage', '@id': path }, headline: article.title, description: article.excerpt, inLanguage: 'it-IT', articleSection: section?.label ?? article.section, genre: 'Contenuto editoriale dimostrativo', author: { '@type': 'Organization', name: article.author }, publisher: { '@id': '/#organization' }, isAccessibleForFree: true, abstract: 'Esempio dimostrativo del formato editoriale OLTRE; non un’inchiesta pubblicata.', articleBody: article.bodyMarkdown.replace(/^#{1,6}\s+/gm, '') },
   breadcrumbs([{ name: 'OLTRE', path: '/' }, { name: section?.label ?? article.section, path: `/sezione/${article.section}` }, { name: article.title, path }]),
  ] });
 }

@@ -22,3 +22,30 @@ cd <repository-name>
 npm i
 npm run dev
 ```
+
+## Articoli
+
+Ogni articolo è `content/articles/<slug>.md`: il nome del file diventa lo slug della rotta. I metadati
+richiesti nel front matter YAML sono `title`, `excerpt`, `publishedAt` (`YYYY-MM-DD`), `section`,
+`order`, `image`, `alt`, `imageCaption`, `minutes` e `author`. `section` deve corrispondere a una
+sezione definita in `src/lib/sections.ts`; `image` è un percorso relativo a `public/`.
+
+```md
+---
+title: "Titolo dell’articolo"
+excerpt: "Breve descrizione per archivi e homepage."
+publishedAt: "2026-12-10"
+section: inchieste
+order: 0
+image: images/olive.jpg
+alt: "Descrizione dell’immagine"
+imageCaption: "Immagine illustrativa"
+minutes: 5
+author: "Redazione OLTRE"
+---
+
+Testo dell’articolo in Markdown.
+```
+
+In sviluppo, le modifiche agli articoli ricaricano il sito; in build, front matter e immagine vengono
+validati.

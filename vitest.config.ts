@@ -1,9 +1,16 @@
 import { defineConfig } from "vitest/config";
 import react from "@vitejs/plugin-react";
 import path from "node:path";
+import { createMarkdownArticlesPlugin } from "./scripts/markdown-articles";
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [
+    react(),
+    createMarkdownArticlesPlugin(
+      path.resolve(process.cwd(), "content/articles"),
+      path.resolve(process.cwd(), "public"),
+    ),
+  ],
   test: {
     environment: "jsdom",
     globals: true,

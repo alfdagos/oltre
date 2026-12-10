@@ -8,11 +8,19 @@
 // hosting already compresses at the edge.
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
+import { resolve } from "node:path";
+import { createMarkdownArticlesPlugin } from "./scripts/markdown-articles";
 
 // Set only by the GitHub Pages workflow: static output under a sub-path instead of the Cloudflare worker.
 const basePath = process.env.VITE_BASE_PATH;
 
 export default defineConfig({
+  plugins: [
+    createMarkdownArticlesPlugin(
+      resolve(process.cwd(), "content/articles"),
+      resolve(process.cwd(), "public"),
+    ),
+  ],
   vite: { base: basePath },
   nitro: basePath ? false : undefined,
   tanstackStart: {
