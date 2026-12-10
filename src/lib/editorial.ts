@@ -28,4 +28,3 @@ export function searchArticles(query: string, section = 'all', order: SearchOrde
 export function formatArticleDate(date: string) {
  return new Intl.DateTimeFormat('it-IT', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${date}T00:00:00Z`));
 }
-export function metadata(title: string, description: string) { return { meta: [{ title: `${title} | OLTRE` }, { name: 'description', content: description }, { property: 'og:title', content: `${title} | OLTRE` }, { property: 'og:description', content: description }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary_large_image' }] }; }

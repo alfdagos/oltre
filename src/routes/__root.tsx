@@ -11,6 +11,7 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+import { jsonLd } from "@/lib/seo";
 import { Shell } from "@/components/editorial/Shell";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
@@ -76,20 +77,15 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
-    // Replace these placeholders with the app's name and description when first building the app.
-    // Each content route, / included, must still set its own head(). Never add og:image or
-    // twitter:image here: every page without its own would inherit the root's preview image.
+    // Sitewide defaults only; content routes own page and social metadata.
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "OLTRE — Guardare oltre l’etichetta" },
-      { name: "description", content: "Informazione indipendente sul mondo alimentare e acquisto consapevole." },
       { name: "author", content: "OLTRE" },
-      { property: "og:title", content: "OLTRE — Guardare oltre l’etichetta" },
-      { property: "og:description", content: "Informazione indipendente sul mondo alimentare e acquisto consapevole." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    scripts: [jsonLd({ "@context": "https://schema.org", "@type": "Organization", "@id": "/#organization", name: "OLTRE", url: "/", description: "Progetto editoriale indipendente italiano dedicato alla trasparenza dell’industria alimentare e all’acquisto consapevole." })],
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },

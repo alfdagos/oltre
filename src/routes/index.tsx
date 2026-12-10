@@ -1,9 +1,10 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { ArrowRight, ArrowUpRight, ShieldCheck } from 'lucide-react';
-import { articles, metadata } from '@/lib/editorial';
+import { articles } from '@/lib/editorial';
+import { homeSeo } from '@/lib/seo';
 import { Story } from '@/components/editorial/Story';
 import { Button } from '@/components/ui/button';
-export const Route = createFileRoute('/')({ head: () => metadata('Guardare oltre l’etichetta', 'Inchieste, industria alimentare e acquisto consapevole. Una voce indipendente per capire cosa portiamo in tavola.'), component: Index });
+export const Route = createFileRoute('/')({ head: homeSeo, component: Index });
 function Index() {
  const lead = articles[0]; if (!lead) return null;
  return <><div className="editorial-container"><div className="lead-grid"><section className="lead-main"><Link to="/articolo/$slug" params={{slug:lead.slug}} className="editorial-link"><div className="flex items-center gap-3"><span className="kicker">L’inchiesta di copertina</span><span className="h-px w-12 bg-primary" /></div><h1 className="lead-title">Extravergine.<br />Ma quanto ne sappiamo davvero?</h1><p className="text-muted-foreground text-[15px] leading-relaxed max-w-2xl mb-5">{lead.excerpt}</p><div className="lead-image-wrap"><img src={lead.image} alt={lead.alt} className="lead-photo" fetchPriority="high" /><span className="image-label">DENTRO LA FILIERA</span></div><div className="flex justify-between items-center mt-4"><span className="article-meta">DI REDAZIONE OLTRE <span className="mx-2">·</span> {lead.minutes} MIN DI LETTURA</span><span className="text-xs font-semibold flex items-center gap-2">Leggi l’inchiesta <ArrowUpRight className="size-4 text-primary" /></span></div></Link></section><aside className="lead-sidebar"><div className="flex justify-between items-center mb-5"><h2 className="kicker text-foreground">Da non perdere</h2><span className="size-1.5 rounded-full bg-primary" /></div>{articles.slice(1,4).map(a => <Story key={a.slug} article={a} compact />)}<Link to="/sezione/$slug" params={{slug:'inchieste'}} className="text-xs font-semibold flex items-center gap-2 pt-5">Tutte le inchieste <ArrowRight className="size-4" /></Link></aside></div>
