@@ -1,7 +1,9 @@
-import olive from '@/assets/olive.jpg.asset.json';
-import market from '@/assets/market.jpg.asset.json';
-import tomatoes from '@/assets/tomatoes.jpg.asset.json';
-import milk from '@/assets/milk.jpg.asset.json';
+// Served from public/images so they also resolve on GitHub Pages (the Lovable asset proxy does not exist there).
+const asset = (name: string) => ({ url: `${import.meta.env.BASE_URL}images/${name}.jpg` });
+const olive = asset('olive');
+export const market = asset('market');
+const tomatoes = asset('tomatoes');
+const milk = asset('milk');
 export const sections = [
  { slug: 'inchieste', label: 'Inchieste', description: 'Le domande scomode, i documenti, le storie che meritano di essere raccontate.' },
  { slug: 'etichette', label: 'Dentro l’etichetta', description: 'Parole, ingredienti e promesse: impariamo a leggere ciò che compriamo.' },
