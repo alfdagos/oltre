@@ -10,33 +10,63 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as LaTestataRouteImport } from './routes/la-testata'
+import { Route as ArticoloSlugRouteImport } from './routes/articolo.$slug'
+import { Route as SezioneSlugRouteImport } from './routes/sezione.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LaTestataRoute = LaTestataRouteImport.update({
+  id: '/la-testata',
+  path: '/la-testata',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArticoloSlugRoute = ArticoloSlugRouteImport.update({
+  id: '/articolo/$slug',
+  path: '/articolo/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SezioneSlugRoute = SezioneSlugRouteImport.update({
+  id: '/sezione/$slug',
+  path: '/sezione/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/la-testata': typeof LaTestataRoute
+  '/articolo/$slug': typeof ArticoloSlugRoute
+  '/sezione/$slug': typeof SezioneSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/la-testata': typeof LaTestataRoute
+  '/articolo/$slug': typeof ArticoloSlugRoute
+  '/sezione/$slug': typeof SezioneSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/la-testata': typeof LaTestataRoute
+  '/articolo/$slug': typeof ArticoloSlugRoute
+  '/sezione/$slug': typeof SezioneSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/la-testata' | '/articolo/$slug' | '/sezione/$slug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/la-testata' | '/articolo/$slug' | '/sezione/$slug'
+  id: '__root__' | '/' | '/la-testata' | '/articolo/$slug' | '/sezione/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  LaTestataRoute: typeof LaTestataRoute
+  ArticoloSlugRoute: typeof ArticoloSlugRoute
+  SezioneSlugRoute: typeof SezioneSlugRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +78,35 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/la-testata': {
+      id: '/la-testata'
+      path: '/la-testata'
+      fullPath: '/la-testata'
+      preLoaderRoute: typeof LaTestataRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/articolo/$slug': {
+      id: '/articolo/$slug'
+      path: '/articolo/$slug'
+      fullPath: '/articolo/$slug'
+      preLoaderRoute: typeof ArticoloSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sezione/$slug': {
+      id: '/sezione/$slug'
+      path: '/sezione/$slug'
+      fullPath: '/sezione/$slug'
+      preLoaderRoute: typeof SezioneSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  LaTestataRoute: LaTestataRoute,
+  ArticoloSlugRoute: ArticoloSlugRoute,
+  SezioneSlugRoute: SezioneSlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -1,23 +1,14 @@
-import { createFileRoute } from "@tanstack/react-router";
-
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
-  component: Index,
-});
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
+import { createFileRoute, Link } from '@tanstack/react-router';
+import { ArrowRight, ArrowUpRight, ShieldCheck } from 'lucide-react';
+import { articles, metadata } from '@/lib/editorial';
+import { Story } from '@/components/editorial/Story';
+import { Button } from '@/components/ui/button';
+export const Route = createFileRoute('/')({ head: () => metadata('Guardare oltre l’etichetta', 'Inchieste, industria alimentare e acquisto consapevole. Una voce indipendente per capire cosa portiamo in tavola.'), component: Index });
 function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
+ const lead = articles[0]; if (!lead) return null;
+ return <><div className="editorial-container"><div className="lead-grid"><section className="lead-main"><Link to="/articolo/$slug" params={{slug:lead.slug}} className="editorial-link"><div className="flex items-center gap-3"><span className="kicker">L’inchiesta di copertina</span><span className="h-px w-12 bg-primary" /></div><h1 className="lead-title">Extravergine.<br />Ma quanto ne sappiamo davvero?</h1><p className="text-muted-foreground text-[15px] leading-relaxed max-w-2xl mb-5">{lead.excerpt}</p><div className="lead-image-wrap"><img src={lead.image} alt={lead.alt} className="lead-photo" fetchPriority="high" /><span className="image-label">DENTRO LA FILIERA</span></div><div className="flex justify-between items-center mt-4"><span className="article-meta">DI REDAZIONE OLTRE <span className="mx-2">·</span> {lead.minutes} MIN DI LETTURA</span><span className="text-xs font-semibold flex items-center gap-2">Leggi l’inchiesta <ArrowUpRight className="size-4 text-primary" /></span></div></Link></section><aside className="lead-sidebar"><div className="flex justify-between items-center mb-5"><h2 className="kicker text-foreground">Da non perdere</h2><span className="size-1.5 rounded-full bg-primary" /></div>{articles.slice(1,4).map(a => <Story key={a.slug} article={a} compact />)}<Link to="/sezione/$slug" params={{slug:'inchieste'}} className="text-xs font-semibold flex items-center gap-2 pt-5">Tutte le inchieste <ArrowRight className="size-4" /></Link></aside></div>
+ <div className="alert-band flex flex-wrap items-center gap-4 px-5 py-4 mt-8"><ShieldCheck className="size-5 text-edition shrink-0" /><span className="kicker text-edition">Sicurezza alimentare</span><span className="text-sm flex-1">Richiami alimentari: sapere cosa controllare fa la differenza.</span><Link to="/articolo/$slug" params={{slug:'richiamo-alimentare'}} className="flex items-center gap-2 text-xs font-bold text-edition">La guida ai richiami <ArrowRight className="size-4" /></Link></div>
+ <section className="mt-11 mb-12"><div className="section-rule flex items-center justify-between gap-4 mb-6"><h2 className="section-heading">Oltre la superficie</h2><Link to="/sezione/$slug" params={{slug:'etichette'}} className="flex gap-2 items-center text-xs font-medium">Dentro l’etichetta <ArrowUpRight className="size-4" /></Link></div><div className="news-grid">{[articles[5],articles[3],articles[2]].map(a => a && <Story key={a.slug} article={a} />)}</div></section></div>
+ <section className="manifesto-band py-12"><div className="editorial-container flex flex-col md:flex-row items-start md:items-center justify-between gap-8"><div className="max-w-2xl"><p className="kicker text-primary mb-4">Il nostro punto di vista</p><h2 className="manifesto-title">Non ti diciamo cosa mangiare.<br />Ti aiutiamo a capire cosa compri.</h2></div><div className="max-w-xs"><p className="text-sm leading-relaxed mb-5 text-ink-foreground/75">Facciamo domande, leggiamo i documenti, seguiamo le filiere. Perché l’informazione è il primo ingrediente di una scelta libera.</p><Button asChild variant="editorial"><Link to="/la-testata">Conosci OLTRE <ArrowUpRight /></Link></Button></div></div></section>
+ </>;
 }
