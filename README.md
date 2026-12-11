@@ -123,8 +123,45 @@ tags:
 Il timestamp resta un segnaposto finché l'articolo non viene approvato e pubblicato. Il caso pilota
 presente in `content/articles/senza-zuccheri.md` resta marcato come demo, ma mostra il riferimento
 ufficiale al Regolamento (CE) n. 1924/2006 di EUR-Lex. Parser, ricerca per tag, rendering delle fonti,
-ordinamento e dati strutturati sono coperti da test. La raccolta dei feed e la generazione automatica
-non sono ancora implementate.
+ordinamento e dati strutturati sono coperti da test.
+
+L'allowlist in `content/feeds.json` contiene solo feed istituzionali raggiungibili e dichiarati dalle
+rispettive fonti:
+
+| Fonte | Feed e verifica | Decisione e limiti |
+| --- | --- | --- |
+| EFSA | [News RSS](https://www.efsa.europa.eu/en/press/rss), elencato nella [pagina ufficiale dei feed](https://www.efsa.europa.eu/en/rss); verificato il 10 dicembre 2026. | Attivo. Utile per valutazioni e notizie UE sulla sicurezza alimentare. Le condizioni per interrogazioni automatizzate non sono state confermate: non abilita da solo una schedulazione. |
+| Commissione europea, DG SANTE | [Food Safety News RSS](https://food.ec.europa.eu/node/2/rss_en), collegato dalla [pagina ufficiale delle notizie](https://food.ec.europa.eu/food-safety-news_en); verificato l'11 dicembre 2026. | Attivo. Il feed è più ampio della sola sicurezza alimentare e produce anche voci ripetute o poco pertinenti: richiede selezione umana. La Commissione dichiara la licenza [CC BY 4.0](https://commission.europa.eu/legal-notice_en) per i contenuti UE, salvo avvisi specifici; verificare sempre il singolo contenuto. |
+
+`bun run feeds:check` controlla gli endpoint live e mostra candidati, senza scaricare il testo degli
+articoli, generare bozze o pubblicare. Il collector conserva solo nome del feed, editore, titolo, URL
+e data dichiarata; limita la raccolta agli ultimi 30 giorni, a 12 candidati e 2 per editore,
+applicando HTTPS, host verificati, timeout, limite di 2 MB e rifiuto dei redirect verso altri host.
+Sono verificati gli endpoint live e la loro forma; i test automatici usano fixture e fetch mock, non
+siti live.
+
+#### Fonti valutate ma non abilitate
+
+- **Ministero della Salute:** i tentativi sul feed RSS del portale e sulle pagine di sicurezza
+  alimentare/richiami sono stati bloccati dalla pagina di protezione anti-bot nella verifica
+  automatizzata. Non è stato possibile confermare un feed raggiungibile né le condizioni d'uso;
+  non viene inserito nell'allowlist. Le pagine ufficiali dei richiami restano una fonte da verificare
+  manualmente, non un endpoint da raschiare.
+- **Istituto Superiore di Sanità (ISS):** la sezione [News](https://www.iss.it/news) pubblica notizie,
+  ma non è stato trovato un feed documentato; il percorso `/rss` è stato respinto/non verificabile.
+  Non viene usato finché l'ISS non espone un endpoint RSS o API ufficiale e accessibile.
+- **RASFF:** la Commissione descrive il [RASFF Window e il portale consumatori](https://food.ec.europa.eu/food-safety/rasff_en)
+  come accesso pubblico a informazioni riassuntive sulle notifiche e sui richiami. Non è stato
+  verificato un feed RSS per questi dati; non si automatizza l'estrazione dal portale.
+- **ANSA Terra&Gusto:** esclusa perché il feed dichiara "FOR PERSONAL USE ONLY".
+
+**Punto di arresto del rollout:** la allowlist conta due feed UE, ma nessuna fonte italiana con
+endpoint automatizzabile verificato; inoltre restano da chiarire le condizioni di accesso automatico
+di EFSA. La raccolta è quindi solo uno strumento manuale di scouting, non una pipeline editoriale.
+Prima di schedulare o generare pull request servono almeno una fonte istituzionale italiana
+documentata e raggiungibile, conferma delle condizioni d'uso delle fonti abilitate, revisione umana
+dei candidati e una prova end-to-end. Nessuna notizia raccolta costituisce da sola una fonte
+sufficiente per un articolo.
 
 ### Pagine e attivazione
 
@@ -133,8 +170,9 @@ vanno inoltre predisposte pagine per `/disclaimer`, `/correzioni-e-replica`, `/t
 `/privacy` e `/contatti`, completandole con informazioni reali sul responsabile e sui canali di
 contatto e includendole nel prerender e nella sitemap. Nessun dato legale o contatto va inventato.
 
-Ordine di lavoro restante: verificare una lista finita di feed con fixture e mock; realizzare il
-generatore con apertura di pull request; fare una prova manuale end-to-end e solo dopo abilitare la
+Ordine di lavoro restante: ottenere documentazione o conferma ufficiale di un endpoint italiano
+raggiungibile e delle relative condizioni d'uso, e chiarire quelle di EFSA; solo dopo realizzare il
+generatore con apertura di pull request, fare una prova manuale end-to-end e valutare la
 schedulazione. Le credenziali del provider vanno conservate nei GitHub Actions Secrets, mai nel
 repository o nel frontend.
 

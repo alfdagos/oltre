@@ -1,0 +1,21 @@
+{
+  "feeds": [
+    {
+      "name": "EFSA News",
+      "publisher": "European Food Safety Authority",
+      "domain": "www.efsa.europa.eu",
+      "url": "https://www.efsa.europa.eu/en/press/rss",
+      "documentationUrl": "https://www.efsa.europa.eu/en/rss",
+      "verifiedOn": "2026-12-10"
+    },
+    {
+      "name": "European Commission Food Safety News",
+      "publisher": "European Commission",
+      "domain": "food.ec.europa.eu",
+      "itemDomains": ["food.ec.europa.eu", "ec.europa.eu"],
+      "url": "https://food.ec.europa.eu/node/2/rss_en",
+      "documentationUrl": "https://food.ec.europa.eu/food-safety-news_en",
+      "verifiedOn": "2026-12-11"
+    }
+  ]
+}
