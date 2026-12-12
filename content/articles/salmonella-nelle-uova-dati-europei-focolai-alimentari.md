@@ -1,7 +1,5 @@
 ---
-title: >-
-  Salmonella nelle uova resta una delle principali cause di focolai alimentari
-  nell'UE
+title: 'Salmonella nelle uova: cosa emerge dai dati europei sui focolai alimentari'
 excerpt: >-
   Secondo l'ultimo rapporto UE One Health sulle zoonosi di EFSA ed ECDC, la
   Salmonella nelle uova e nei prodotti a base di uova ha causato il maggior
@@ -16,7 +14,13 @@ tags:
   - ECDC
   - focolai alimentari
   - zoonosi
-status: pending-human-review
+contentType: editorial
+publishedAt: '2026-12-12T08:08:37.713Z'
+image: images/milk.jpg
+alt: Uova e alimenti deperibili conservati e preparati in cucina
+imageCaption: Immagine illustrativa
+author: alfdagos
+minutes: 2
 sources:
   - title: >-
       Salmonella in eggs remains a leading cause of foodborne outbreaks in the
@@ -25,8 +29,6 @@ sources:
       https://www.efsa.europa.eu/en/news/salmonella-eggs-remains-leading-cause-foodborne-outbreaks-eu
     publisher: European Food Safety Authority
     date: '2026-12-10'
-proposedSlug: >-
-  salmonella-nelle-uova-resta-una-delle-principali-cause-di-focolai-alimentari-nel
 ---
 ## Il contesto europeo
 
@@ -35,10 +37,6 @@ Secondo l'ultimo rapporto UE One Health sulle zoonosi, elaborato dall'Autorità 
 La campilobatterio è risultata l'infezione alimentare più frequentemente segnalata nelle persone, con circa 178.000 casi, seguita dalla salmonellosi con circa 73.000 casi.
 
 Il rapporto segnala anche progressi: 17 Stati membri dell'UE hanno raggiunto tutti gli obiettivi di riduzione della Salmonella nel pollame, rispetto a 14 nel 2024 e 15 nel 2023.
-
-## Altre malattie citate nel rapporto
-
-Il documento affronta anche malattie trasmissibili dagli animali all'uomo attraverso il contatto diretto, tra cui la rabbia. Nel 2025 una persona è morta per rabbia contratta nell'UE, e gli Stati membri hanno segnalato più casi di rabbia in animali diversi dai pipistrelli rispetto ai quattro anni precedenti. Le autorità ricordano che la rabbia può essere prevenuta se si interviene in tempo: chiunque venga morso o graffiato da un animale potenzialmente infetto dovrebbe lavare immediatamente la ferita con acqua e sapone e chiedere un parere medico il prima possibile.
 
 ## Cosa fare
 

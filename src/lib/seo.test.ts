@@ -51,7 +51,9 @@ describe("Editorial SEO", () => {
     const head = articleSeo("olio-extravergine");
     const article = JSON.parse(head.scripts[0]?.children ?? "{}");
     expect(article.url).toBe(absolutePageUrl("/articolo/olio-extravergine"));
-    expect(article.image.url).toBe(absoluteAssetUrl(articles[0]!.image));
+    expect(article.image.url).toBe(
+      absoluteAssetUrl(articles.find((item) => item.slug === "olio-extravergine")!.image),
+    );
     expect(article.publisher["@id"]).toBe(absolutePageUrl("/#organization"));
     expect(article.genre).toBe("Contenuto editoriale dimostrativo");
     expect(article).not.toHaveProperty("datePublished");
@@ -93,7 +95,7 @@ describe("Editorial SEO", () => {
     const head = articleSeo("olio-extravergine");
     expect(head.meta.find((meta) => meta.property === "og:type")?.content).toBe("article");
     expect(head.meta.find((meta) => meta.property === "og:image:alt")?.content).toBe(
-      articles[0]?.alt,
+      articles.find((item) => item.slug === "olio-extravergine")?.alt,
     );
     expect(head.meta.find((meta) => meta.name === "twitter:card")?.content).toBe(
       "summary_large_image",
