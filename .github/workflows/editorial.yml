@@ -1,6 +1,8 @@
 ﻿name: Editorial draft generation
 
 on:
+  schedule:
+    - cron: "0 2 * * *"
   workflow_dispatch:
 
 permissions:
@@ -12,7 +14,31 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  check_pending:
+    runs-on: ubuntu-latest
+    outputs:
+      has_open_pr: ${{ steps.pending.outputs.found }}
+    steps:
+      - name: Check for an open editorial review
+        id: pending
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          open_pr="$(gh pr list \
+            --repo "$GITHUB_REPOSITORY" \
+            --state open \
+            --base main \
+            --json headRefName \
+            --jq 'any(.[]; .headRefName | startswith("editorial/review-"))')"
+          echo "found=$open_pr" >> "$GITHUB_OUTPUT"
+          if [[ "$open_pr" == "true" ]]; then
+            echo "An editorial review PR is already open; skipping draft generation."
+          fi
+
   generate:
+    needs: check_pending
+    if: needs.check_pending.outputs.has_open_pr != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
 
