@@ -87,7 +87,13 @@ export function createOpenRouterModel(
   return {
     select: (sources, rules) =>
       request(
-        'Seleziona la fonte piu rilevante per i consumatori sulla base delle evidenze. Restituisci {"selected_index": indice} oppure -1 se nessuna fonte e adeguata.',
+        [
+          "Seleziona la fonte più utile per aiutare i consumatori a leggere e confrontare etichette o fare acquisti consapevoli.",
+          "Dai priorità a ingredienti, valori nutrizionali, quantità, origine, allergeni, denominazioni e claim verificabili.",
+          "Scegli una notizia generale su allerte o industria solo se offre indicazioni documentate direttamente utili al consumatore.",
+          "Non forzare confronti: se nessuna fonte è sufficientemente pertinente e documentata, restituisci -1.",
+          'Restituisci {"selected_index": indice} oppure -1.',
+        ].join("\n"),
         rules,
         sources.map((source, index) => ({ index, ...source })),
       ),
@@ -96,6 +102,10 @@ export function createOpenRouterModel(
       request(
         [
           "Scrivi una bozza originale in italiano basata esclusivamente sulla fonte.",
+          "Privilegia un taglio pratico che aiuti a leggere l'etichetta o a fare una scelta d'acquisto consapevole.",
+          "Confronta prodotti solo se la fonte fornisce dati verificati e comparabili per la stessa categoria e la stessa base di riferimento; altrimenti non inventare confronti.",
+          "Non dichiarare un prodotto più sano, sicuro o conveniente senza prove esplicite nella fonte.",
+          "Spiega quali elementi dell'etichetta controllare solo quando la fonte li documenta.",
           "Restituisci soltanto i campi title, excerpt, section, tags, bodyMarkdown.",
           `Sezioni consentite: ${sectionSlugs.join(", ")}.`,
           "Includi le sezioni ## Cosa fare e ## Cosa non sappiamo.",
@@ -111,6 +121,8 @@ export function createOpenRouterModel(
           "Agisci come revisore editoriale indipendente.",
           "Confronta ogni affermazione della bozza con la fonte.",
           "Respingi affermazioni non supportate o violazioni delle regole.",
+          "Verifica che il taglio aiuti a capire etichette o scelte d'acquisto, oppure che una notizia secondaria abbia utilità diretta e documentata per i consumatori.",
+          "Respingi confronti tra prodotti non omogenei o conclusioni non dimostrate su salute, sicurezza o convenienza.",
           'Restituisci {"approved": boolean, "findings": string[]}.',
           "Approva soltanto se non esiste alcun rilievo.",
         ].join("\n"),

@@ -59,7 +59,46 @@ describe("OpenRouter editorial model", () => {
     expect(body.model).toBe(env.OPENROUTER_MODEL);
     expect(body.messages[0].role).toBe("system");
     expect(body.messages[1].role).toBe("user");
+    expect(body.messages[0].content).toContain("leggere e confrontare etichette");
+    expect(body.messages[0].content).toContain("Non forzare confronti");
     expect(JSON.parse(body.messages[1].content)).toEqual([{ index: 0, ...source }]);
+  });
+
+  it("instructs the writer and reviewer not to invent product comparisons", async () => {
+    const fetcher = vi.fn<typeof fetch>(async () =>
+      response(
+        JSON.stringify({
+          title: "Test",
+          excerpt: "Test",
+          section: "etichette",
+          tags: ["test"],
+          bodyMarkdown: "Test",
+        }),
+      ),
+    );
+    const model = createOpenRouterModel(env, fetcher);
+
+    await model.write(source, "Editorial rules");
+    const writeBody = JSON.parse(String(fetcher.mock.calls[0]?.[1]?.body));
+    expect(writeBody.messages[0].content).toContain("dati verificati e comparabili");
+    expect(writeBody.messages[0].content).toContain("Non dichiarare un prodotto più sano");
+
+    fetcher.mockImplementationOnce(async () =>
+      response(JSON.stringify({ approved: true, findings: [] })),
+    );
+    await model.review(
+      source,
+      {
+        title: "Test",
+        excerpt: "Test",
+        section: "etichette",
+        tags: ["test"],
+        bodyMarkdown: "Test",
+      },
+      "Editorial rules",
+    );
+    const reviewBody = JSON.parse(String(fetcher.mock.calls[1]?.[1]?.body));
+    expect(reviewBody.messages[0].content).toContain("Respingi confronti tra prodotti");
   });
 
   it("rejects HTTP failures without exposing provider response details", async () => {

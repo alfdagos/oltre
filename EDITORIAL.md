@@ -2,7 +2,15 @@
 
 ## Missione
 
-Informare i consumatori sull'industria alimentare, sulle etichette e sulle scelte di acquisto attraverso fonti verificabili, senza allarmismo.
+Aiutare i consumatori a capire le etichette, confrontare prodotti su basi omogenee e fare scelte di acquisto consapevoli, usando fonti verificabili e senza allarmismo.
+
+## Priorità editoriali
+
+1. **Etichette e confronto tra prodotti**: spiegare come leggere ingredienti, valori nutrizionali, quantità, origine, allergeni, denominazioni e indicazioni in etichetta. Confrontare prodotti della stessa categoria solo quando la fonte fornisce dati verificabili e comparabili, usando la stessa unità o base di riferimento.
+2. **Consapevolezza d'acquisto**: chiarire che cosa un'etichetta consente di sapere, quali differenze sono rilevanti e quali domande il consumatore può porsi prima di acquistare.
+3. **Altri temi alimentari**: trattare allerte, industria e salute pubblica quando la notizia è rilevante e offre informazioni documentate utili alle decisioni dei consumatori; questi temi non devono prevalere sulle priorità precedenti quando le fonti lo consentono.
+
+La priorità guida la scelta delle fonti e l'angolo dell'articolo, non autorizza a forzare confronti o conclusioni. Se una fonte non contiene informazioni sufficienti e verificabili su etichette o acquisti, scegliere un altro candidato oppure non generare una bozza.
 
 ## Regole editoriali per le bozze generate
 
@@ -14,6 +22,10 @@ Informare i consumatori sull'industria alimentare, sulle etichette e sulle scelt
 - Non inventare dati, citazioni, dichiarazioni o riferimenti.
 - Attribuire esplicitamente le informazioni alla fonte.
 - Citare aziende e prodotti soltanto quando identificati nella fonte.
+- Dare precedenza a notizie e fonti che aiutano a interpretare o confrontare informazioni riportate sulle etichette e a scegliere consapevolmente cosa acquistare.
+- Confrontare solo prodotti della stessa categoria e dati espressi su basi equivalenti; dichiarare differenze di porzione, unità o contesto quando presenti.
+- Non dedurre che un prodotto sia più sano, sicuro o conveniente senza evidenze esplicite e comparabili; non trasformare indicazioni promozionali o claim in fatti accertati.
+- Spiegare in modo pratico quali elementi dell'etichetta controllare, limitandosi a ciò che la fonte documenta e distinguendo obblighi normativi, informazioni volontarie e affermazioni commerciali quando la fonte consente di farlo.
 - Riportare eventuali repliche senza inventarle.
 - Evitare titoli sensazionalistici e contenuti promozionali.
 - Non formulare diagnosi, prescrizioni o raccomandazioni mediche.
@@ -34,7 +46,9 @@ Verificare:
 3. Distinzione tra evidenze e interpretazioni.
 4. Assenza di informazioni inventate.
 5. Rispetto delle regole editoriali.
-6. Validità del formato e dei metadati.
+6. Pertinenza rispetto alle priorità di etichette e acquisto consapevole.
+7. Se c'è un confronto, comparabilità dei prodotti e delle unità di misura.
+8. Validità del formato e dei metadati.
 
 In caso di dubbio sostanziale, respingere la bozza.
 
