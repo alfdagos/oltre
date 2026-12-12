@@ -7,11 +7,13 @@ import {
   breadcrumbs,
   collectionSchema,
   homeSeo,
+  informationPageSeo,
   jsonLd,
   organizationSchema,
   sectionSeo,
 } from "./seo";
 import { absoluteAssetUrl, absolutePageUrl, createSitemapXml, SITE_URL } from "./site";
+import { informationPages } from "./information";
 
 describe("Editorial SEO", () => {
   it("uses an absolute, self-referencing canonical and social URL for every page", () => {
@@ -44,12 +46,14 @@ describe("Editorial SEO", () => {
   it("publishes only absolute URLs in organization, article, and breadcrumb data", () => {
     const organization = organizationSchema();
     expect(organization["@id"]).toBe(absolutePageUrl("/#organization"));
-    expect(organization.url).toBe(absolutePageUrl("/"));
+    expect(organization["url"]).toBe(absolutePageUrl("/"));
 
     const head = articleSeo("olio-extravergine");
     const article = JSON.parse(head.scripts[0]?.children ?? "{}");
     expect(article.url).toBe(absolutePageUrl("/articolo/olio-extravergine"));
-    expect(article.image.url).toBe(absoluteAssetUrl(articles[0]!.image));
+    expect(article.image.url).toBe(
+      absoluteAssetUrl(articles.find((item) => item.slug === "olio-extravergine")!.image),
+    );
     expect(article.publisher["@id"]).toBe(absolutePageUrl("/#organization"));
     expect(article.genre).toBe("Contenuto editoriale dimostrativo");
     expect(article).not.toHaveProperty("datePublished");
@@ -73,9 +77,9 @@ describe("Editorial SEO", () => {
       absolutePageUrl("/articolo/olio-extravergine"),
       "Inchieste",
     );
-    expect(editorial.datePublished).toBe("2026-12-10T12:30:00Z");
+    expect(editorial["datePublished"]).toBe("2026-12-10T12:30:00Z");
     expect(editorial).not.toHaveProperty("dateModified");
-    expect(editorial.genre).toBe("Articolo editoriale");
+    expect(editorial["genre"]).toBe("Articolo editoriale");
 
     const cited = JSON.parse(articleSeo("senza-zuccheri").scripts[0]?.children ?? "{}");
     expect(cited.citation).toEqual([
@@ -91,7 +95,7 @@ describe("Editorial SEO", () => {
     const head = articleSeo("olio-extravergine");
     expect(head.meta.find((meta) => meta.property === "og:type")?.content).toBe("article");
     expect(head.meta.find((meta) => meta.property === "og:image:alt")?.content).toBe(
-      articles[0]?.alt,
+      articles.find((item) => item.slug === "olio-extravergine")?.alt,
     );
     expect(head.meta.find((meta) => meta.name === "twitter:card")?.content).toBe(
       "summary_large_image",
@@ -125,9 +129,23 @@ describe("Editorial SEO", () => {
 
   it("keeps collection and breadcrumb URLs absolute", () => {
     const data = collectionSchema("Inchieste", "Descrizione", "/sezione/inchieste", articles);
-    expect(data.url).toBe(absolutePageUrl("/sezione/inchieste"));
+    expect(data["url"]).toBe(absolutePageUrl("/sezione/inchieste"));
     const breadcrumb = breadcrumbs([{ name: "OLTRE", path: "/" }]);
-    expect(breadcrumb.itemListElement[0]?.item).toBe(absolutePageUrl("/"));
+    expect(breadcrumb["itemListElement"]).toEqual([expect.objectContaining({ item: absolutePageUrl("/") })]);
+  });
+
+  it("creates canonical and structured metadata for every information page", () => {
+    for (const page of informationPages) {
+      const head = informationPageSeo(page);
+      expect(head.links).toEqual([{ rel: "canonical", href: absolutePageUrl(`/${page.slug}`) }]);
+      expect(head.meta.find((meta) => meta.property === "og:url")?.content).toBe(
+        absolutePageUrl(`/${page.slug}`),
+      );
+      expect(JSON.parse(head.scripts[0]?.children ?? "{}").url).toBe(
+        absolutePageUrl(`/${page.slug}`),
+      );
+      expect(head.meta.find((meta) => meta.name === "robots")?.content).toBe("noindex, follow");
+    }
   });
 
   it("escapes closing script content in structured data", () => {

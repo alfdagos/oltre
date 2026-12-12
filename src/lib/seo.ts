@@ -1,5 +1,6 @@
 import { articles, market, sections, type Article } from "./editorial";
 import { absoluteAssetUrl, absolutePageUrl } from "./site";
+import type { InformationPage } from "./information";
 
 type StructuredData = Record<string, unknown>;
 type SeoOptions = {
@@ -10,6 +11,7 @@ type SeoOptions = {
   image?: string;
   imageAlt?: string;
   unavailable?: boolean;
+  noindex?: boolean;
   schemas?: StructuredData[];
 };
 
@@ -43,6 +45,7 @@ export function pageSeo({
   image,
   imageAlt,
   unavailable = false,
+  noindex = false,
   schemas = [],
 }: SeoOptions) {
   const fullTitle = `${title} | OLTRE`;
@@ -74,9 +77,10 @@ export function pageSeo({
       { name: "twitter:description", content: description },
       {
         name: "robots",
-        content: unavailable
-          ? "noindex, follow"
-          : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+        content:
+          unavailable || noindex
+            ? "noindex, follow"
+            : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
       },
     ],
     links: unavailable ? [] : [{ rel: "canonical", href: canonicalUrl }],
@@ -289,6 +293,33 @@ export function aboutSeo() {
       breadcrumbs([
         { name: "OLTRE", path: "/" },
         { name: "La testata", path: "/la-testata" },
+      ]),
+    ],
+  });
+}
+
+export function informationPageSeo(page: InformationPage) {
+  const path = `/${page.slug}`;
+
+  return pageSeo({
+    title: page.title,
+    description: page.description,
+    path,
+    noindex: true,
+    schemas: [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "@id": absolutePageUrl(path),
+        name: page.title,
+        description: page.description,
+        url: absolutePageUrl(path),
+        inLanguage: "it-IT",
+        isPartOf: { "@id": websiteId },
+      },
+      breadcrumbs([
+        { name: "OLTRE", path: "/" },
+        { name: page.title, path },
       ]),
     ],
   });

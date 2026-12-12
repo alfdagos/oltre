@@ -201,6 +201,56 @@ describe("feed configuration and collection", () => {
     expect(result.warnings.join(" ")).toMatch(/global limit of 12/i);
   });
 
+  it("excludes previously covered sources before applying publisher limits", async () => {
+    const entries = ["covered", "fresh-one", "fresh-two"]
+      .map(
+        (slug, index) => `<item>
+        <title>News ${slug}</title>
+        <link>https://www.efsa.europa.eu/en/news/${slug}</link>
+        <pubDate>Thu, 10 Dec 2026 ${10 - index}:00:00 +0000</pubDate>
+      </item>`,
+      )
+      .join("");
+    const fetcher: FeedFetch = async () =>
+      xmlResponse(`<rss version="2.0"><channel>${entries}</channel></rss>`);
+
+    const result = await collectFeedCandidates([feed], fetcher, {
+      now: referenceDate,
+      publishedArticles: [
+        {
+          title: "Articolo precedente",
+          sources: [
+            {
+              title: "Original source",
+              url: "https://www.efsa.europa.eu/en/news/covered?utm_source=rss#details",
+            },
+          ],
+        },
+      ],
+    });
+
+    expect(result.candidates.map((candidate) => candidate.title)).toEqual([
+      "News fresh-one",
+      "News fresh-two",
+    ]);
+    expect(result.warnings.join(" ")).toMatch(/already covered/i);
+  });
+
+  it("excludes equivalent titles with different URLs", async () => {
+    const result = await collectFeedCandidates([feed], async () => xmlResponse(rssFixture), {
+      now: referenceDate,
+      publishedArticles: [
+        {
+          title: "FOOD SAFETY: Consumer notice!",
+          sources: [],
+        },
+      ],
+    });
+
+    expect(result.candidates).toEqual([]);
+    expect(result.warnings.join(" ")).toMatch(/already covered/i);
+  });
+
   it("rejects redirects outside the verified host", async () => {
     const fetcher: FeedFetch = async () =>
       new Response(null, {

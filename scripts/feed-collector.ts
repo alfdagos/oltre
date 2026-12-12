@@ -164,6 +164,31 @@ function sanitizeTitle(value: string) {
   return sanitized.replace(/\s+/g, " ").trim();
 }
 
+function normalizeTitle(value: string) {
+  return value
+    .normalize("NFKD")
+    .replace(/\p{M}/gu, "")
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .trim();
+}
+
+function similarTitles(left: string, right: string) {
+  const a = normalizeTitle(left);
+  const b = normalizeTitle(right);
+
+  if (!a || !b) return false;
+  if (a === b) return true;
+
+  const first = new Set(a.split(" "));
+  const second = new Set(b.split(" "));
+
+  if (first.size < 5 || second.size < 5) return false;
+
+  const shared = [...first].filter((word) => second.has(word)).length;
+  return shared / new Set([...first, ...second]).size >= 0.85;
+}
+
 function normalizedCandidateUrl(value: string, domains: readonly string[]) {
   let url: URL;
   try {
@@ -435,7 +460,13 @@ export function parseFeedConfiguration(source: string): FeedDefinition[] {
 export async function collectFeedCandidates(
   feedDefinitions: FeedDefinition[],
   fetcher: FeedFetch = fetch,
-  options: { now?: Date } = {},
+  options: {
+    now?: Date;
+    publishedArticles?: readonly {
+      title: string;
+      sources: readonly { title: string; url: string }[];
+    }[];
+  } = {},
 ) {
   const config = feedConfigurationSchema.safeParse({ feeds: feedDefinitions });
   if (!config.success) {
@@ -492,7 +523,31 @@ export async function collectFeedCandidates(
   const candidates: FeedCandidate[] = [];
   const publisherCounts = new Map<string, number>();
 
+  const publishedArticles = options.publishedArticles ?? [];
+
   for (const candidate of rankedCandidates) {
+    const alreadyPublished = publishedArticles.some(
+      (article) =>
+        similarTitles(article.title, candidate.title) ||
+        article.sources.some((source) => {
+          const url = new URL(source.url);
+          return (
+            normalizedCandidateUrl(source.url, [url.hostname]) === candidate.url ||
+            similarTitles(source.title, candidate.title)
+          );
+        }),
+    );
+
+    if (alreadyPublished) {
+      warnings.push(`Skipped already covered candidate: "${candidate.title}".`);
+      continue;
+    }
+
+    if (candidates.some((existing) => similarTitles(existing.title, candidate.title))) {
+      warnings.push(`Skipped candidate with a similar title: "${candidate.title}".`);
+      continue;
+    }
+
     if (candidates.length === MAX_FEED_CANDIDATES) {
       warnings.push(
         `Skipped remaining candidates after the global limit of ${MAX_FEED_CANDIDATES}.`,

@@ -24,6 +24,7 @@ describe("Editorial search filters", () => {
 
   it("orders the homepage articles by publication date, newest first", () => {
     expect(articles.map((article) => article.publishedAt)).toEqual([
+      "2026-12-12T08:08:37.713Z",
       "2026-12-10",
       "2026-12-09",
       "2026-12-08",
