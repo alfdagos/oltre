@@ -12,6 +12,13 @@ Aiutare i consumatori a capire le etichette, confrontare prodotti su basi omogen
 
 La priorità guida la scelta delle fonti e l'angolo dell'articolo, non autorizza a forzare confronti o conclusioni. Se una fonte non contiene informazioni sufficienti e verificabili su etichette o acquisti, scegliere un altro candidato oppure non generare una bozza.
 
+## Fonti di riferimento per etichette e acquisti
+
+- Per obblighi informativi, allergeni, dichiarazioni nutrizionali, origine e vendita a distanza, consultare la [Commissione europea sulla normativa Food Information to Consumers](https://food.ec.europa.eu/food-safety/labelling-and-nutrition/food-information-consumers-legislation_en) e il [Regolamento (UE) n. 1169/2011](https://eur-lex.europa.eu/eli/reg/2011/1169/2018-01-01).
+- Per verificare indicazioni nutrizionali e sulla salute, consultare la [guida della Commissione europea sui nutrition e health claims](https://food.ec.europa.eu/food-safety/labelling-and-nutrition/nutrition-and-health-claims_en) e il [Registro UE dei claim](https://food.ec.europa.eu/food-safety/labelling-and-nutrition/nutrition-and-health-claims/eu-register-health-claims_en), comprese condizioni d'uso e restrizioni.
+- Per valori medi di composizione degli alimenti non confezionati, consultare le [Tabelle di composizione degli alimenti CREA](https://www.crea.gov.it/-/tabella-di-composizione-degli-alimenti). Non usarle come dati di etichetta di uno specifico marchio o lotto, né come sostituto di un confronto tra prodotti documentato.
+- Questi riferimenti aiutano la verifica editoriale, ma non sostituiscono la fonte primaria della notizia. Il workflow acquisisce le pagine collegate ai feed configurati, non scarica automaticamente questi riferimenti: non dichiarare di averli consultati né citarli nell'articolo finché il loro contenuto non è stato effettivamente verificato.
+
 ## Regole editoriali per le bozze generate
 
 - Scrivere in italiano chiaro, diretto e originale.
