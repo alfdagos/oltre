@@ -2,7 +2,11 @@
 import { resolve } from "node:path";
 import matter from "gray-matter";
 import { validateDraft } from "./editorial-draft";
-import { parseMarkdownArticle } from "./markdown-articles";
+import {
+  assertDailyEditorialArticleLimit,
+  getMarkdownArticleSlugs,
+  parseMarkdownArticle,
+} from "./markdown-articles";
 
 const [identifier, image, alt, author, confirmation] = process.argv.slice(2);
 
@@ -54,9 +58,21 @@ const markdown = matter.stringify(`${bodyMarkdown}\n`, {
   sources: parsed.data["sources"],
 });
 
-parseMarkdownArticle(markdown, slug, resolve("public"));
+const publicDirectory = resolve("public");
+const approvedArticle = parseMarkdownArticle(markdown, slug, publicDirectory);
+const articlesDirectory = resolve("content", "articles");
+const existingArticles = await Promise.all(
+  getMarkdownArticleSlugs(articlesDirectory).map(async (existingSlug) =>
+    parseMarkdownArticle(
+      await readFile(resolve(articlesDirectory, `${existingSlug}.md`), "utf8"),
+      existingSlug,
+      publicDirectory,
+    ),
+  ),
+);
+assertDailyEditorialArticleLimit([...existingArticles, approvedArticle]);
 
-const output = resolve("content", "articles", `${slug}.md`);
+const output = resolve(articlesDirectory, `${slug}.md`);
 
 await writeFile(output, markdown, {
   encoding: "utf8",

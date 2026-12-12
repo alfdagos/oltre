@@ -1,6 +1,9 @@
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import { parseMarkdownArticle } from "../../scripts/markdown-articles";
+import {
+  assertDailyEditorialArticleLimit,
+  parseMarkdownArticle,
+} from "../../scripts/markdown-articles";
 
 const publicDirectory = resolve(process.cwd(), "public");
 const demoSource = `---
@@ -36,6 +39,38 @@ section: inchieste`,
   );
 
 describe("Markdown article loading", () => {
+  it("allows up to three editorial articles per UTC publication date", () => {
+    expect(() =>
+      assertDailyEditorialArticleLimit([
+        { contentType: "editorial", publishedAt: "2026-12-12T08:00:00Z", slug: "uno" },
+        { contentType: "editorial", publishedAt: "2026-12-12T12:00:00Z", slug: "due" },
+        { contentType: "editorial", publishedAt: "2026-12-12T18:00:00Z", slug: "tre" },
+      ]),
+    ).not.toThrow();
+  });
+
+  it("rejects a fourth editorial article on the same UTC date", () => {
+    expect(() =>
+      assertDailyEditorialArticleLimit([
+        { contentType: "editorial", publishedAt: "2026-12-12T08:00:00Z", slug: "uno" },
+        { contentType: "editorial", publishedAt: "2026-12-12T12:00:00Z", slug: "due" },
+        { contentType: "editorial", publishedAt: "2026-12-12T18:00:00Z", slug: "tre" },
+        { contentType: "editorial", publishedAt: "2026-12-12T23:00:00Z", slug: "quattro" },
+      ]),
+    ).toThrow(/At most 3 editorial articles may be published on 2026-12-12 UTC/);
+  });
+
+  it("counts editorial articles separately by UTC date and ignores demo content", () => {
+    expect(() =>
+      assertDailyEditorialArticleLimit([
+        { contentType: "editorial", publishedAt: "2026-12-12T08:00:00Z", slug: "uno" },
+        { contentType: "editorial", publishedAt: "2026-12-12T12:00:00Z", slug: "due" },
+        { contentType: "editorial", publishedAt: "2026-12-13T08:00:00Z", slug: "tre" },
+        { contentType: "demo", publishedAt: "2026-12-12", slug: "demo" },
+      ]),
+    ).not.toThrow();
+  });
+
   it("parses demo articles without sources and preserves their Markdown body", () => {
     const article = parseMarkdownArticle(demoSource, "articolo-di-prova", publicDirectory);
 

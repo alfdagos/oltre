@@ -9,6 +9,7 @@ import { createSitemapXml } from "../src/lib/site";
 
 const virtualModuleId = "virtual:oltre-markdown-articles";
 const resolvedVirtualModuleId = `\0${virtualModuleId}`;
+const maxEditorialArticlesPerUtcDay = 3;
 const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const datePattern = /^\d{4}-\d{2}-\d{2}$/;
 const timestampPattern = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{3})?Z$/;
@@ -119,6 +120,26 @@ export function getMarkdownArticleSlugs(directory: string) {
   return [...getArticleFileMap(directory).keys()].sort();
 }
 
+export function assertDailyEditorialArticleLimit(
+  articles: readonly Pick<Article, "contentType" | "publishedAt" | "slug">[],
+) {
+  const counts = new Map<string, number>();
+
+  for (const article of articles) {
+    if (article.contentType !== "editorial") continue;
+
+    const date = article.publishedAt.slice(0, 10);
+    const count = (counts.get(date) ?? 0) + 1;
+    counts.set(date, count);
+
+    if (count > maxEditorialArticlesPerUtcDay) {
+      throw new Error(
+        `At most ${maxEditorialArticlesPerUtcDay} editorial articles may be published on ${date} UTC.`,
+      );
+    }
+  }
+}
+
 export function parseMarkdownArticle(
   source: string,
   slug: string,
@@ -182,6 +203,7 @@ export function createMarkdownArticlesPlugin(
         this.addWatchFile(file);
         return parseMarkdownArticle(readFileSync(file, "utf8"), slug, publicDirectory);
       });
+      assertDailyEditorialArticleLimit(articles);
 
       return `export default ${JSON.stringify(articles)};`;
     },

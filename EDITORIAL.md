@@ -56,6 +56,7 @@ In caso di dubbio sostanziale, respingere la bozza.
 
 - Conservare le bozze fuori dalla directory degli articoli pubblicati.
 - Richiedere approvazione umana prima della pubblicazione.
+- Pubblicare al massimo tre articoli editoriali per data UTC; la validazione blocca sia l'approvazione oltre il limite sia la build del sito.
 - Distinguere la data originale della fonte dalla data di pubblicazione.
 - Non sovrascrivere articoli esistenti.
 - Non pubblicare contenuti sostitutivi inventati in caso di errore.
