@@ -12,7 +12,7 @@ import { resolve } from "node:path";
 import { createMarkdownArticlesPlugin } from "./scripts/markdown-articles";
 
 // Set only by the GitHub Pages workflow: static output under a sub-path instead of the Cloudflare worker.
-const basePath = process.env.VITE_BASE_PATH;
+const basePath = process.env["VITE_BASE_PATH"];
 
 export default defineConfig({
   plugins: [
@@ -21,8 +21,7 @@ export default defineConfig({
       resolve(process.cwd(), "public"),
     ),
   ],
-  vite: { base: basePath },
-  nitro: basePath ? false : undefined,
+  ...(basePath ? { vite: { base: basePath }, nitro: false as const } : {}),
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this

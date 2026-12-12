@@ -4,11 +4,6 @@ on:
   push:
     branches:
       - main
-  workflow_run:
-    workflows:
-      - Editorial automation
-    types:
-      - completed
   workflow_dispatch:
 
 permissions:
@@ -20,7 +15,6 @@ concurrency:
 
 jobs:
   build:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     env:
       VITE_BASE_PATH: /oltre/
@@ -39,6 +33,7 @@ jobs:
           path: dist/client
 
   deploy:
+    if: github.event_name != 'pull_request'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

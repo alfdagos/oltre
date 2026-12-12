@@ -10,7 +10,12 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ContattiRouteImport } from './routes/contatti'
+import { Route as CorrezioniEReplicaRouteImport } from './routes/correzioni-e-replica'
+import { Route as DisclaimerRouteImport } from './routes/disclaimer'
 import { Route as LaTestataRouteImport } from './routes/la-testata'
+import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as TrasparenzaRouteImport } from './routes/trasparenza'
 import { Route as ArticoloSlugRouteImport } from './routes/articolo.$slug'
 import { Route as SezioneSlugRouteImport } from './routes/sezione.$slug'
 
@@ -19,9 +24,34 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ContattiRoute = ContattiRouteImport.update({
+  id: '/contatti',
+  path: '/contatti',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CorrezioniEReplicaRoute = CorrezioniEReplicaRouteImport.update({
+  id: '/correzioni-e-replica',
+  path: '/correzioni-e-replica',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DisclaimerRoute = DisclaimerRouteImport.update({
+  id: '/disclaimer',
+  path: '/disclaimer',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LaTestataRoute = LaTestataRouteImport.update({
   id: '/la-testata',
   path: '/la-testata',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TrasparenzaRoute = TrasparenzaRouteImport.update({
+  id: '/trasparenza',
+  path: '/trasparenza',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ArticoloSlugRoute = ArticoloSlugRouteImport.update({
@@ -37,34 +67,82 @@ const SezioneSlugRoute = SezioneSlugRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/contatti': typeof ContattiRoute
+  '/correzioni-e-replica': typeof CorrezioniEReplicaRoute
+  '/disclaimer': typeof DisclaimerRoute
   '/la-testata': typeof LaTestataRoute
+  '/privacy': typeof PrivacyRoute
+  '/trasparenza': typeof TrasparenzaRoute
   '/articolo/$slug': typeof ArticoloSlugRoute
   '/sezione/$slug': typeof SezioneSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/contatti': typeof ContattiRoute
+  '/correzioni-e-replica': typeof CorrezioniEReplicaRoute
+  '/disclaimer': typeof DisclaimerRoute
   '/la-testata': typeof LaTestataRoute
+  '/privacy': typeof PrivacyRoute
+  '/trasparenza': typeof TrasparenzaRoute
   '/articolo/$slug': typeof ArticoloSlugRoute
   '/sezione/$slug': typeof SezioneSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/contatti': typeof ContattiRoute
+  '/correzioni-e-replica': typeof CorrezioniEReplicaRoute
+  '/disclaimer': typeof DisclaimerRoute
   '/la-testata': typeof LaTestataRoute
+  '/privacy': typeof PrivacyRoute
+  '/trasparenza': typeof TrasparenzaRoute
   '/articolo/$slug': typeof ArticoloSlugRoute
   '/sezione/$slug': typeof SezioneSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/la-testata' | '/articolo/$slug' | '/sezione/$slug'
+  fullPaths:
+    | '/'
+    | '/contatti'
+    | '/correzioni-e-replica'
+    | '/disclaimer'
+    | '/la-testata'
+    | '/privacy'
+    | '/trasparenza'
+    | '/articolo/$slug'
+    | '/sezione/$slug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/la-testata' | '/articolo/$slug' | '/sezione/$slug'
-  id: '__root__' | '/' | '/la-testata' | '/articolo/$slug' | '/sezione/$slug'
+  to:
+    | '/'
+    | '/contatti'
+    | '/correzioni-e-replica'
+    | '/disclaimer'
+    | '/la-testata'
+    | '/privacy'
+    | '/trasparenza'
+    | '/articolo/$slug'
+    | '/sezione/$slug'
+  id:
+    | '__root__'
+    | '/'
+    | '/contatti'
+    | '/correzioni-e-replica'
+    | '/disclaimer'
+    | '/la-testata'
+    | '/privacy'
+    | '/trasparenza'
+    | '/articolo/$slug'
+    | '/sezione/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ContattiRoute: typeof ContattiRoute
+  CorrezioniEReplicaRoute: typeof CorrezioniEReplicaRoute
+  DisclaimerRoute: typeof DisclaimerRoute
   LaTestataRoute: typeof LaTestataRoute
+  PrivacyRoute: typeof PrivacyRoute
+  TrasparenzaRoute: typeof TrasparenzaRoute
   ArticoloSlugRoute: typeof ArticoloSlugRoute
   SezioneSlugRoute: typeof SezioneSlugRoute
 }
@@ -78,11 +156,46 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/contatti': {
+      id: '/contatti'
+      path: '/contatti'
+      fullPath: '/contatti'
+      preLoaderRoute: typeof ContattiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/correzioni-e-replica': {
+      id: '/correzioni-e-replica'
+      path: '/correzioni-e-replica'
+      fullPath: '/correzioni-e-replica'
+      preLoaderRoute: typeof CorrezioniEReplicaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/disclaimer': {
+      id: '/disclaimer'
+      path: '/disclaimer'
+      fullPath: '/disclaimer'
+      preLoaderRoute: typeof DisclaimerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/la-testata': {
       id: '/la-testata'
       path: '/la-testata'
       fullPath: '/la-testata'
       preLoaderRoute: typeof LaTestataRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/trasparenza': {
+      id: '/trasparenza'
+      path: '/trasparenza'
+      fullPath: '/trasparenza'
+      preLoaderRoute: typeof TrasparenzaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/articolo/$slug': {
@@ -104,7 +217,12 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ContattiRoute: ContattiRoute,
+  CorrezioniEReplicaRoute: CorrezioniEReplicaRoute,
+  DisclaimerRoute: DisclaimerRoute,
   LaTestataRoute: LaTestataRoute,
+  PrivacyRoute: PrivacyRoute,
+  TrasparenzaRoute: TrasparenzaRoute,
   ArticoloSlugRoute: ArticoloSlugRoute,
   SezioneSlugRoute: SezioneSlugRoute,
 }
