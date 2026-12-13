@@ -1,4 +1,4 @@
-{
+﻿{
     "feeds":  [
                   {
                       "name":  "EFSA News",
@@ -67,6 +67,14 @@
                       "verifiedOn":  "2026-12-13",
                       "domain":  "nutritionsource.hsph.harvard.edu",
                       "url":  "https://nutritionsource.hsph.harvard.edu/feed/"
+                  },
+                  {
+                      "name":  "Cibo Serio",
+                      "publisher":  "Cibo Serio",
+                      "domain":  "ciboserio.it",
+                      "url":  "https://ciboserio.it/feed/",
+                      "documentationUrl":  "https://ciboserio.it/",
+                      "verifiedOn":  "2026-12-13"
                   }
               ]
 }
