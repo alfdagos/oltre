@@ -15,15 +15,19 @@ tags:
   - bambini
   - contaminanti chimici
   - alimenti per lattanti
-status: pending-human-review
 sources:
   - title: 'Semicarbazide in food: EFSA cannot rule out potential health concern'
     url: >-
       https://www.efsa.europa.eu/en/news/semicarbazide-food-efsa-cannot-rule-out-potential-health-concern
     publisher: European Food Safety Authority
     date: '2026-12-02'
-proposedSlug: >-
-  semicarbazide-negli-alimenti-l-efsa-non-esclude-una-possibile-preoccupazione-per
+contentType: editorial
+publishedAt: '2026-12-13T09:31:48.830Z'
+image: images/milk.jpg
+alt: 'Latte e prodotti alimentari, immagine illustrativa'
+imageCaption: Immagine illustrativa
+minutes: 3
+author: Redazione OLTRE
 ---
 ## Cos'è il semicarbazide e dove può trovarsi
 
