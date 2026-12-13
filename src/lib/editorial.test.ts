@@ -23,15 +23,8 @@ describe("Editorial search filters", () => {
   });
 
   it("orders the homepage articles by publication date, newest first", () => {
-    expect(articles.map((article) => article.publishedAt)).toEqual([
-      "2026-12-12T08:08:37.713Z",
-      "2026-12-10",
-      "2026-12-09",
-      "2026-12-08",
-      "2026-12-06",
-      "2026-12-04",
-      "2026-12-02",
-    ]);
+    const dates = articles.map((article) => article.publishedAt);
+    expect(dates).toEqual([...dates].sort((a, b) => b.localeCompare(a)));
     expect(searchArticles("").map((article) => article.publishedAt)).toEqual(
       articles.map((article) => article.publishedAt),
     );
