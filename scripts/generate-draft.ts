@@ -72,13 +72,54 @@ if (collection.candidates.length > 0 && sources.length === 0) {
   throw new Error("No eligible source material could be retrieved.");
 }
 
-const result = await generateEditorialDraft(sources, rules, model);
+const focuses = ["prodotti-etichette", "altri-temi"] as const;
+const usedSourceUrls = new Set<string>();
+let generated = 0;
 
-if (result.draft) {
-  const output = await saveReviewedDraft(result.draft);
-  console.info(`Draft pending human review: ${output}`);
-} else if (result.failures.length > 0) {
-  throw new Error("No editorial draft passed validation and review.");
-} else {
-  console.info("No suitable editorial candidate.");
+for (const focus of focuses) {
+  const availableSources = sources.filter(
+    (source) => !usedSourceUrls.has(source.candidate.url),
+  );
+
+  try {
+    const result = await generateEditorialDraft(availableSources, rules, model, focus);
+
+    for (const failure of result.failures) {
+      console.warn(`Rejected source (${focus}): ${failure}`);
+    }
+
+    if (!result.draft) {
+      console.warn(`No suitable editorial candidate for ${focus}.`);
+      continue;
+    }
+
+    const sourceUrl = result.draft.sources[0]?.url;
+    if (!sourceUrl) {
+      console.error(`Reviewed draft without source (${focus}).`);
+      continue;
+    }
+
+    usedSourceUrls.add(sourceUrl);
+
+    try {
+      const output = await saveReviewedDraft(result.draft);
+      generated += 1;
+      console.info(`Draft pending human review (${focus}): ${output}`);
+    } catch (error) {
+      console.error(
+        `Could not save reviewed draft (${focus}):`,
+        error instanceof Error ? error.message : String(error),
+      );
+    }
+  } catch (error) {
+    console.error(
+      `Editorial generation failed (${focus}):`,
+      error instanceof Error ? error.message : String(error),
+    );
+  }
+}
+
+console.info(`Editorial run completed: ${generated}/${focuses.length} drafts saved.`);
+if (generated === 0) {
+  console.warn("No reviewed drafts available for human approval.");
 }

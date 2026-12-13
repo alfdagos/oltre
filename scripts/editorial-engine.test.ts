@@ -38,7 +38,31 @@ describe("editorial engine", () => {
     expect(result.draft?.status).toBe("pending-human-review");
     expect(result.draft?.sources[0]?.url).toBe(sources[0]?.candidate.url);
     expect(result.failures).toEqual([]);
-    expect(model.review).toHaveBeenCalledWith(sources[0], draft, rules);
+    expect(model.review).toHaveBeenCalledWith(sources[0], draft, rules, undefined);
+  });
+
+  it("passes the required editorial focus to selection and independent review", async () => {
+    const model = createModel();
+
+    const result = await generateEditorialDraft(
+      sources,
+      rules,
+      model,
+      "prodotti-etichette",
+    );
+
+    expect(result.draft?.status).toBe("pending-human-review");
+    expect(model.select).toHaveBeenCalledWith(
+      expect.arrayContaining([sources[1]]),
+      rules,
+      "prodotti-etichette",
+    );
+    expect(model.review).toHaveBeenCalledWith(
+      sources[0],
+      draft,
+      rules,
+      "prodotti-etichette",
+    );
   });
 
   it("tries another source when the first review rejects the draft", async () => {

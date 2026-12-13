@@ -12,6 +12,20 @@ Aiutare i consumatori a capire le etichette, confrontare prodotti su basi omogen
 
 La priorità guida la scelta delle fonti e l'angolo dell'articolo, non autorizza a forzare confronti o conclusioni. Se una fonte non contiene informazioni sufficienti e verificabili su etichette o acquisti, scegliere un altro candidato oppure non generare una bozza.
 
+## Selezione per ogni esecuzione
+
+Ogni esecuzione editoriale prevede due bozze indipendenti, in questo ordine:
+
+1. **Prodotti ed etichette (obbligatoria come criterio)**: selezionare esclusivamente una notizia documentata su prodotti alimentari, ingredienti, lettura delle etichette, valori nutrizionali, allergeni, origine, denominazioni, claim o confronti verificabili tra prodotti.
+2. **Altri temi alimentari**: selezionare la notizia migliore tra sicurezza alimentare, richiami, industria, nutrizione, ricerca, sostenibilità e altri temi alimentari rilevanti, escludendo il focus della prima selezione.
+
+La qualità delle evidenze e l'utilità per i consumatori prevalgono sulla semplice recenza della notizia.
+
+- Non utilizzare la stessa fonte per entrambe le bozze.
+- Ogni bozza deve superare separatamente generazione, validazione e revisione indipendente.
+- Se non esistono fonti adeguate per uno dei due obiettivi, non inventare contenuti né riclassificare artificialmente una notizia per raggiungere il numero previsto.
+- Entrambe le bozze richiedono approvazione umana prima della pubblicazione.
+
 ## Fonti di riferimento per etichette e acquisti
 
 - Per obblighi informativi, allergeni, dichiarazioni nutrizionali, origine e vendita a distanza, consultare la [Commissione europea sulla normativa Food Information to Consumers](https://food.ec.europa.eu/food-safety/labelling-and-nutrition/food-information-consumers-legislation_en) e il [Regolamento (UE) n. 1169/2011](https://eur-lex.europa.eu/eli/reg/2011/1169/2018-01-01).

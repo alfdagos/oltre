@@ -7,13 +7,20 @@ type SourceMaterial = {
   text: string;
 };
 
+export type EditorialFocus = "prodotti-etichette" | "altri-temi";
+
 type EditorialModel = {
-  select: (sources: readonly SourceMaterial[], rules: string) => Promise<unknown>;
+  select: (
+    sources: readonly SourceMaterial[],
+    rules: string,
+    focus?: EditorialFocus,
+  ) => Promise<unknown>;
   write: (source: SourceMaterial, rules: string) => Promise<unknown>;
   review: (
     source: SourceMaterial,
     draft: ReturnType<typeof validateDraft>,
     rules: string,
+    focus?: EditorialFocus,
   ) => Promise<unknown>;
 };
 
@@ -27,6 +34,7 @@ export async function generateEditorialDraft(
   sources: readonly SourceMaterial[],
   rules: string,
   model: EditorialModel,
+  focus?: EditorialFocus,
 ) {
   if (!rules.trim()) throw new Error("Editorial rules are required.");
 
@@ -34,7 +42,7 @@ export async function generateEditorialDraft(
   const failures: string[] = [];
 
   while (remaining.length > 0) {
-    const selection = selectionSchema.parse(await model.select(remaining, rules));
+    const selection = selectionSchema.parse(await model.select(remaining, rules, focus));
 
     if (selection.selected_index === -1) {
       return { draft: null, failures };
@@ -47,7 +55,7 @@ export async function generateEditorialDraft(
 
     try {
       const draft = validateDraft(await model.write(source, rules));
-      const review = await model.review(source, draft, rules);
+      const review = await model.review(source, draft, rules, focus);
 
       return {
         draft: prepareReviewedDraft(source.candidate, draft, review),

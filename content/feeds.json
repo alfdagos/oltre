@@ -1,21 +1,72 @@
 {
-  "feeds": [
-    {
-      "name": "EFSA News",
-      "publisher": "European Food Safety Authority",
-      "domain": "www.efsa.europa.eu",
-      "url": "https://www.efsa.europa.eu/en/press/rss",
-      "documentationUrl": "https://www.efsa.europa.eu/en/rss",
-      "verifiedOn": "2026-12-10"
-    },
-    {
-      "name": "European Commission Food Safety News",
-      "publisher": "European Commission",
-      "domain": "food.ec.europa.eu",
-      "itemDomains": ["food.ec.europa.eu", "ec.europa.eu"],
-      "url": "https://food.ec.europa.eu/node/2/rss_en",
-      "documentationUrl": "https://food.ec.europa.eu/food-safety-news_en",
-      "verifiedOn": "2026-12-11"
-    }
-  ]
+    "feeds":  [
+                  {
+                      "name":  "EFSA News",
+                      "publisher":  "European Food Safety Authority",
+                      "domain":  "www.efsa.europa.eu",
+                      "url":  "https://www.efsa.europa.eu/en/press/rss",
+                      "documentationUrl":  "https://www.efsa.europa.eu/en/rss",
+                      "verifiedOn":  "2026-12-10"
+                  },
+                  {
+                      "name":  "European Commission Food Safety News",
+                      "publisher":  "European Commission",
+                      "domain":  "food.ec.europa.eu",
+                      "itemDomains":  [
+                                          "food.ec.europa.eu",
+                                          "ec.europa.eu"
+                                      ],
+                      "url":  "https://food.ec.europa.eu/node/2/rss_en",
+                      "documentationUrl":  "https://food.ec.europa.eu/food-safety-news_en",
+                      "verifiedOn":  "2026-12-11"
+                  },
+                  {
+                      "name":  "Il Fatto Alimentare",
+                      "publisher":  "Il Fatto Alimentare",
+                      "domain":  "ilfattoalimentare.it",
+                      "url":  "https://ilfattoalimentare.it/feed",
+                      "documentationUrl":  "https://ilfattoalimentare.it/",
+                      "verifiedOn":  "2026-12-13"
+                  },
+                  {
+                      "name":  "Food Safety News",
+                      "publisher":  "Food Safety News",
+                      "documentationUrl":  "https://www.foodsafetynews.com/",
+                      "verifiedOn":  "2026-12-13",
+                      "domain":  "www.foodsafetynews.com",
+                      "url":  "https://www.foodsafetynews.com/rss/"
+                  },
+                  {
+                      "name":  "Food Politics",
+                      "publisher":  "Food Politics",
+                      "documentationUrl":  "https://www.foodpolitics.com/",
+                      "verifiedOn":  "2026-12-13",
+                      "domain":  "www.foodpolitics.com",
+                      "url":  "https://www.foodpolitics.com/feed/"
+                  },
+                  {
+                      "name":  "Food Dive",
+                      "publisher":  "Food Dive",
+                      "documentationUrl":  "https://www.fooddive.com/",
+                      "verifiedOn":  "2026-12-13",
+                      "domain":  "www.fooddive.com",
+                      "url":  "https://www.fooddive.com/feeds/news/"
+                  },
+                  {
+                      "name":  "Food Insight",
+                      "publisher":  "International Food Information Council",
+                      "documentationUrl":  "https://foodinsight.org/",
+                      "verifiedOn":  "2026-12-13",
+                      "domain":  "foodinsight.org",
+                      "url":  "https://foodinsight.org/feed/"
+                  },
+                  {
+                      "name":  "Harvard Nutrition Source",
+                      "publisher":  "Harvard T.H. Chan School of Public Health",
+                      "documentationUrl":  "https://nutritionsource.hsph.harvard.edu/",
+                      "verifiedOn":  "2026-12-13",
+                      "domain":  "nutritionsource.hsph.harvard.edu",
+                      "url":  "https://nutritionsource.hsph.harvard.edu/feed/"
+                  }
+              ]
 }

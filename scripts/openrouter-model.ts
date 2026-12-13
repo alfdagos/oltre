@@ -85,13 +85,17 @@ export function createOpenRouterModel(
   }
 
   return {
-    select: (sources, rules) =>
+    select: (sources, rules, focus) =>
       request(
         [
-          "Seleziona la fonte più utile per aiutare i consumatori a leggere e confrontare etichette o fare acquisti consapevoli.",
-          "Dai priorità a ingredienti, valori nutrizionali, quantità, origine, allergeni, denominazioni e claim verificabili.",
-          "Scegli una notizia generale su allerte o industria solo se offre indicazioni documentate direttamente utili al consumatore.",
-          "Non forzare confronti: se nessuna fonte è sufficientemente pertinente e documentata, restituisci -1.",
+          focus === "prodotti-etichette"
+            ? "Seleziona esclusivamente una fonte che documenti prodotti alimentari, lettura delle etichette, ingredienti, valori nutrizionali, allergeni, origine, denominazioni o confronti verificabili tra prodotti. Escludi notizie generiche su allerte, salute e industria prive di questi elementi."
+            : focus === "altri-temi"
+              ? "Seleziona la migliore notizia su sicurezza alimentare, consumatori, industria, nutrizione o altri temi alimentari, diversa dal focus su prodotti ed etichette. Valuta rilevanza, utilità pratica e qualità delle evidenze."
+              : "Seleziona la fonte più utile per aiutare i consumatori a leggere e confrontare etichette o fare acquisti consapevoli.",
+          "Valuta la pertinenza e la qualità delle evidenze prima della data di pubblicazione.",
+          "Non forzare confronti né inventare informazioni assenti dalle fonti.",
+          "Se nessuna fonte soddisfa il focus richiesto, restituisci -1.",
           'Restituisci {"selected_index": indice} oppure -1.',
         ].join("\n"),
         rules,
@@ -115,13 +119,17 @@ export function createOpenRouterModel(
         source,
       ),
 
-    review: (source, draft, rules) =>
+    review: (source, draft, rules, focus) =>
       request(
         [
           "Agisci come revisore editoriale indipendente.",
           "Confronta ogni affermazione della bozza con la fonte.",
           "Respingi affermazioni non supportate o violazioni delle regole.",
-          "Verifica che il taglio aiuti a capire etichette o scelte d'acquisto, oppure che una notizia secondaria abbia utilità diretta e documentata per i consumatori.",
+          focus === "prodotti-etichette"
+            ? "Approva soltanto articoli effettivamente dedicati a prodotti alimentari, ingredienti, etichette o confronti documentati tra prodotti. Respingi notizie generiche che non soddisfano questo requisito, anche se sono corrette."
+            : focus === "altri-temi"
+              ? "Approva soltanto notizie di interesse alimentare generale, diverse dal focus su prodotti ed etichette, con utilità documentata per i consumatori."
+              : "Verifica che il taglio aiuti a capire etichette o scelte d'acquisto, oppure che una notizia secondaria abbia utilità diretta e documentata per i consumatori.",
           "Respingi confronti tra prodotti non omogenei o conclusioni non dimostrate su salute, sicurezza o convenienza.",
           'Restituisci {"approved": boolean, "findings": string[]}.',
           "Approva soltanto se non esiste alcun rilievo.",
