@@ -1,0 +1,178 @@
+[
+    {
+        "path":  "images/editoriali/agricoltura/campionamento-foglie-lattuga-coltivazione-02.jpg",
+        "category":  "agricoltura",
+        "subject":  "campionamento foglie lattuga coltivazione",
+        "usage":  "Coltivazioni, controlli agronomici e campionamenti",
+        "width":  1152,
+        "height":  864
+    },
+    {
+        "path":  "images/editoriali/agricoltura/controllo-agronomico-campo-ortaggi-01.jpg",
+        "category":  "agricoltura",
+        "subject":  "controllo agronomico campo ortaggi",
+        "usage":  "Coltivazioni, controlli agronomici e campionamenti",
+        "width":  1152,
+        "height":  864
+    },
+    {
+        "path":  "images/editoriali/alimentazione/alimenti-latte-uova-carne-pesce-cereali-01.jpg",
+        "category":  "alimentazione",
+        "subject":  "alimenti latte uova carne pesce cereali",
+        "usage":  "Alimenti freschi, carne, pesce e categorie alimentari",
+        "width":  1152,
+        "height":  864
+    },
+    {
+        "path":  "images/editoriali/alimentazione/banco-macelleria-tagli-carne-fresca-02.jpg",
+        "category":  "alimentazione",
+        "subject":  "banco macelleria tagli carne fresca",
+        "usage":  "Alimenti freschi, carne, pesce e categorie alimentari",
+        "width":  1152,
+        "height":  864
+    },
+    {
+        "path":  "images/editoriali/alimentazione/pescato-fresco-cassette-ghiaccio-porto-03.jpg",
+        "category":  "alimentazione",
+        "subject":  "pescato fresco cassette ghiaccio porto",
+        "usage":  "Alimenti freschi, carne, pesce e categorie alimentari",
+        "width":  1152,
+        "height":  864
+    },
+    {
+        "path":  "images/editoriali/etichette/etichette-ingredienti-valori-nutrizionali-01.jpg",
+        "category":  "etichette",
+        "subject":  "etichette ingredienti valori nutrizionali",
+        "usage":  "Ingredienti, valori nutrizionali e lettura delle etichette",
+        "width":  1152,
+        "height":  864
+    },
+    {
+        "path":  "images/editoriali/etichette/verifica-ingredienti-lente-ingrandimento-02.jpg",
+        "category":  "etichette",
+        "subject":  "verifica ingredienti lente ingrandimento",
+        "usage":  "Ingredienti, valori nutrizionali e lettura delle etichette",
+        "width":  1152,
+        "height":  864
+    },
+    {
+        "path":  "images/editoriali/industria-alimentare/confezionamento-vasetti-salsa-impianto-02.jpg",
+        "category":  "industria-alimentare",
+        "subject":  "confezionamento vasetti salsa impianto",
+        "usage":  "Produzione, confezionamento e controlli industriali",
+        "width":  1152,
+        "height":  864
+    },
+    {
+        "path":  "images/editoriali/industria-alimentare/linea-produzione-controllo-qualita-snack-01.jpg",
+        "category":  "industria-alimentare",
+        "subject":  "linea produzione controllo qualita snack",
+        "usage":  "Produzione, confezionamento e controlli industriali",
+        "width":  1152,
+        "height":  864
+    },
+    {
+        "path":  "images/editoriali/salute-nutrizione/bilancia-porzioni-piatto-equilibrato-02.jpg",
+        "category":  "salute-nutrizione",
+        "subject":  "bilancia porzioni piatto equilibrato",
+        "usage":  "Equilibrio alimentare, porzioni e zuccheri",
+        "width":  1152,
+        "height":  864
+    },
+    {
+        "path":  "images/editoriali/salute-nutrizione/confronto-zuccheri-nascosti-bevande-snack-01.jpg",
+        "category":  "salute-nutrizione",
+        "subject":  "confronto zuccheri nascosti bevande snack",
+        "usage":  "Equilibrio alimentare, porzioni e zuccheri",
+        "width":  1152,
+        "height":  864
+    },
+    {
+        "path":  "images/editoriali/sicurezza-alimentare/controlli-laboratorio-campioni-alimenti-01.jpg",
+        "category":  "sicurezza-alimentare",
+        "subject":  "controlli laboratorio campioni alimenti",
+        "usage":  "Controlli, conservazione e richiami alimentari",
+        "width":  1152,
+        "height":  864
+    },
+    {
+        "path":  "images/editoriali/sicurezza-alimentare/ispezione-temperatura-alimenti-cucina-02.jpg",
+        "category":  "sicurezza-alimentare",
+        "subject":  "ispezione temperatura alimenti cucina",
+        "usage":  "Controlli, conservazione e richiami alimentari",
+        "width":  1152,
+        "height":  864
+    },
+    {
+        "path":  "images/editoriali/sicurezza-alimentare/lotto-richiamo-alimentare-magazzino-03.jpg",
+        "category":  "sicurezza-alimentare",
+        "subject":  "lotto richiamo alimentare magazzino",
+        "usage":  "Controlli, conservazione e richiami alimentari",
+        "width":  1152,
+        "height":  864
+    },
+    {
+        "path":  "images/editoriali/sostenibilita/recupero-eccedenze-alimentari-logistica-02.jpg",
+        "category":  "sostenibilita",
+        "subject":  "recupero eccedenze alimentari logistica",
+        "usage":  "Imballaggi, recupero delle eccedenze e sostenibilità",
+        "width":  1152,
+        "height":  864
+    },
+    {
+        "path":  "images/editoriali/sostenibilita/test-imballaggi-biodegradabili-cartone-01.jpg",
+        "category":  "sostenibilita",
+        "subject":  "test imballaggi biodegradabili cartone",
+        "usage":  "Imballaggi, recupero delle eccedenze e sostenibilità",
+        "width":  1152,
+        "height":  864
+    },
+    {
+        "path":  "images/editoriali/spesa-consapevole/lettura-etichetta-scaffale-supermercato-02.jpg",
+        "category":  "spesa-consapevole",
+        "subject":  "lettura etichetta scaffale supermercato",
+        "usage":  "Supermercati, prezzi e scelte di acquisto",
+        "width":  1152,
+        "height":  864
+    },
+    {
+        "path":  "images/editoriali/spesa-consapevole/supermercato-carrello-scaffali-prezzi-01.jpg",
+        "category":  "spesa-consapevole",
+        "subject":  "supermercato carrello scaffali prezzi",
+        "usage":  "Supermercati, prezzi e scelte di acquisto",
+        "width":  1152,
+        "height":  864
+    },
+    {
+        "path":  "images/market.jpg",
+        "category":  "generale",
+        "subject":  "market",
+        "usage":  "Immagine generica, da utilizzare quando pertinente",
+        "width":  900,
+        "height":  675
+    },
+    {
+        "path":  "images/milk.jpg",
+        "category":  "generale",
+        "subject":  "milk",
+        "usage":  "Immagine generica, da utilizzare quando pertinente",
+        "width":  900,
+        "height":  1350
+    },
+    {
+        "path":  "images/olive.jpg",
+        "category":  "generale",
+        "subject":  "olive",
+        "usage":  "Immagine generica, da utilizzare quando pertinente",
+        "width":  1400,
+        "height":  1943
+    },
+    {
+        "path":  "images/tomatoes.jpg",
+        "category":  "generale",
+        "subject":  "tomatoes",
+        "usage":  "Immagine generica, da utilizzare quando pertinente",
+        "width":  900,
+        "height":  1350
+    }
+]
