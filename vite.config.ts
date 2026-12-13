@@ -1,31 +1,38 @@
-// @lovable.dev/vite-tanstack-config already includes the following — do NOT add them manually
-// or the app will break with duplicate plugins:
-//   - TanStack devtools (dev-only, first), tanstackStart, viteReact, tailwindcss, tsConfigPaths,
-//     nitro (build-only using cloudflare as a default target), VITE_* env injection, @ path alias,
-//     React/TanStack dedupe, error logger plugins, and sandbox detection (port/host/strictPort).
-// Never set ssr.external or resolve.external: the Worker has no runtime module resolution, so
-// the build fails. Never add compression (compressPublicAssets, vite-plugin-compression):
-// hosting already compresses at the edge.
-// You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
-import { defineConfig } from "@lovable.dev/vite-tanstack-config";
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
+import tailwindcss from "@tailwindcss/vite";
+import { tanstackStart } from "@tanstack/react-start/plugin/vite";
+import { nitro } from "nitro/vite";
 import { resolve } from "node:path";
 import { createMarkdownArticlesPlugin } from "./scripts/markdown-articles";
 
-// Set only by the GitHub Pages workflow: static output under a sub-path instead of the Cloudflare worker.
 const basePath = process.env["VITE_BASE_PATH"];
 
 export default defineConfig({
+  base: basePath || "/",
+  resolve: {
+    tsconfigPaths: true,
+    alias: { "@": resolve(process.cwd(), "src") },
+    dedupe: ["react", "react-dom", "@tanstack/react-router"],
+  },
   plugins: [
+    tailwindcss(),
     createMarkdownArticlesPlugin(
       resolve(process.cwd(), "content/articles"),
       resolve(process.cwd(), "public"),
     ),
+    tanstackStart({
+      importProtection: {
+        behavior: "error",
+        client: {
+          files: ["**/server/**"],
+          specifiers: ["server-only"],
+        },
+      },
+      server: { entry: "server" },
+      ...(basePath ? { prerender: { enabled: true, crawlLinks: true } } : {}),
+    }),
+    ...(!basePath ? [nitro({ preset: "cloudflare-module" })] : []),
+    react(),
   ],
-  ...(basePath ? { vite: { base: basePath }, nitro: false as const } : {}),
-  tanstackStart: {
-    // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
-    // nitro/vite builds from this
-    server: { entry: "server" },
-    ...(basePath ? { prerender: { enabled: true, crawlLinks: true } } : {}),
-  },
 });

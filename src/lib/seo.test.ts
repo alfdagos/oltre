@@ -124,7 +124,6 @@ describe("Editorial SEO", () => {
     expect(xml.match(/<loc>/g)).toHaveLength(2);
     expect(xml).toContain(`<loc>${SITE_URL}</loc>`);
     expect(xml).toContain(`<loc>${absolutePageUrl("/articolo/olio-extravergine")}</loc>`);
-    expect(xml).not.toContain("lovable");
   });
 
   it("keeps collection and breadcrumb URLs absolute", () => {
