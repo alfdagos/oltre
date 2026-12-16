@@ -4,6 +4,7 @@ import { articles, searchArticles } from "./editorial";
 describe("Editorial search filters", () => {
   it("filters by section even without a query", () => {
     expect(searchArticles("", "etichette").map((article) => article.slug)).toEqual([
+      "chobani-lancia-creamer-per-caffe-senza-zucchero-aggiunto-cosa-c-e-in-etichetta",
       "senza-zuccheri",
       "origine-ingredienti",
     ]);
@@ -17,6 +18,7 @@ describe("Editorial search filters", () => {
 
   it("combines the query with the section filter", () => {
     expect(searchArticles("  ZUCCHERI  ", "etichette").map((article) => article.slug)).toEqual([
+      "chobani-lancia-creamer-per-caffe-senza-zucchero-aggiunto-cosa-c-e-in-etichetta",
       "senza-zuccheri",
     ]);
     expect(searchArticles("zuccheri", "inchieste")).toEqual([]);
@@ -34,6 +36,7 @@ describe("Editorial search filters", () => {
     expect(searchArticles("", "etichette", "oldest").map((article) => article.slug)).toEqual([
       "origine-ingredienti",
       "senza-zuccheri",
+      "chobani-lancia-creamer-per-caffe-senza-zucchero-aggiunto-cosa-c-e-in-etichetta",
     ]);
   });
 
