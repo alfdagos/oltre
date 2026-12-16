@@ -114,6 +114,7 @@ describe("Editorial SEO", () => {
   it("uses absolute article URLs in collection structured data", () => {
     const data = JSON.parse(sectionSeo("etichette").scripts[0]?.children ?? "{}");
     expect(data.mainEntity.itemListElement.map((item: { url: string }) => item.url)).toEqual([
+      absolutePageUrl("/articolo/chobani-lancia-creamer-per-caffe-senza-zucchero-aggiunto-cosa-c-e-in-etichetta"),
       absolutePageUrl("/articolo/senza-zuccheri"),
       absolutePageUrl("/articolo/origine-ingredienti"),
     ]);
